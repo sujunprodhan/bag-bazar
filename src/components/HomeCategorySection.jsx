@@ -11,11 +11,7 @@ const HomeCategorySection = ({ products = [] }) => {
   const [page, setPage] = useState(0);
 
   const featuredProducts = products.filter(
-    (p) =>
-      p.category === 'new-arrival' ||
-      p.isNewArrival ||
-      p.category === 'school-bag' ||
-      p.category === 'baby-bag'
+    (p) => p.category === 'new-arrival' || Boolean(p.isNewArrival)
   );
   const displayList = featuredProducts.length > 0 ? featuredProducts : products;
 
@@ -38,12 +34,12 @@ const HomeCategorySection = ({ products = [] }) => {
               Featured Products
             </h2>
             <p className="text-gray-400 text-sm mt-1">
-              Showing {start + 1}–{Math.min(start + PRODUCTS_PER_PAGE, displayList.length)} of {displayList.length} products (New Arrivals, School Bag &amp; Baby Bag)
+              Showing {start + 1}–{Math.min(start + PRODUCTS_PER_PAGE, displayList.length)} of {displayList.length} products (New Arrivals)
             </p>
           </div>
 
           <Link
-            href="/product"
+            href="/product?category=new-arrival"
             className="inline-flex items-center gap-1.5 text-orange-500 font-semibold text-sm hover:gap-2.5 transition-all"
           >
             View All Products <FiArrowRight />

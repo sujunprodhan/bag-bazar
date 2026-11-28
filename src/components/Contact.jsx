@@ -14,27 +14,27 @@ import Container from '@/layout/Container';
 const contactCards = [
   {
     icon: FiPhone,
-    title: 'Phone & WhatsApp',
-    detail: '+880 1700-000000',
-    sub: 'Sat–Thu, 9:00 AM – 9:00 PM',
+    title: 'ফোন ও হোয়াটসঅ্যাপ',
+    detail: '+880 1608-054610',
+    sub: 'শনি–বৃহস্পতি, সকাল ৯:০০ – রাত ৯:০০',
   },
   {
     icon: FiMail,
-    title: 'Email Support',
+    title: 'ইমেইল সাপোর্ট',
     detail: 'support@bagbazar.com',
-    sub: 'We reply within 24 hours',
+    sub: '২৪ ঘণ্টার মধ্যে উত্তর দেওয়া হয়',
   },
   {
     icon: FiMapPin,
-    title: 'Flagship Store',
-    detail: 'House 24, Road 11, Banani, Dhaka',
-    sub: 'Visit us for in-store pickup',
+    title: 'ফ্ল্যাগশিপ স্টোর',
+    detail: 'বাড়ি ২৪, রোড ১১, বনানী, ঢাকা',
+    sub: 'সরাসরি স্টোর থেকেও নিতে পারবেন',
   },
   {
     icon: FiClock,
-    title: 'Business Hours',
-    detail: '10:00 AM – 9:00 PM',
-    sub: 'Open 7 days a week',
+    title: 'খোলা থাকার সময়',
+    detail: 'সকাল ১০:০০ – রাত ৯:০০',
+    sub: 'সপ্তাহের ৭ দিনই খোলা',
   },
 ];
 
@@ -70,19 +70,19 @@ const Contact = () => {
         <div className="absolute -left-24 -bottom-24 w-72 h-72 rounded-full bg-white/10 blur-3xl pointer-events-none" />
         <Container>
           <div className="relative z-10 max-w-2xl space-y-4">
-            <div className="flex items-center gap-2 text-xs font-semibold text-white/70">
+            <div className="flex items-center gap-2 text-sm font-semibold text-white/80">
               <Link href="/" className="hover:text-accent transition-colors">
-                Home
+                হোম
               </Link>
               <span>/</span>
-              <span className="text-accent">Contact Us</span>
+              <span className="text-accent">যোগাযোগ</span>
             </div>
             <h1 className="font-heading font-extrabold text-3xl sm:text-5xl leading-tight">
-              We&apos;d Love to Hear From You
+              আপনার যেকোনো প্রশ্নে আমরা পাশে আছি
             </h1>
-            <p className="text-white/80 text-sm sm:text-base leading-relaxed">
-              Have a question about an order, bulk corporate bags, or product sizing? Reach out to
-              our support team anytime.
+            <p className="text-white/85 text-base sm:text-lg leading-relaxed">
+              অর্ডার, কর্পোরেট বাল্ক অর্ডার কিংবা ব্যাগের সাইজ সম্পর্কে কোনো প্রশ্ন থাকলে যেকোনো সময়
+              আমাদের সাপোর্ট টিমের সাথে যোগাযোগ করুন।
             </p>
           </div>
         </Container>
@@ -98,14 +98,14 @@ const Contact = () => {
                   key={idx}
                   className="bg-white rounded-2xl border border-gray-100 p-6 shadow-xs hover:shadow-md transition-all"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-orange-50 text-accent flex items-center justify-center text-xl mb-4">
+                  <div className="w-12 h-12 rounded-xl bg-orange-50 text-accent flex items-center justify-center text-2xl mb-4">
                     <Icon />
                   </div>
-                  <h3 className="font-heading font-bold text-sm text-primary mb-1">
+                  <h3 className="font-heading font-bold text-base text-primary mb-1">
                     {item.title}
                   </h3>
-                  <p className="font-semibold text-sm text-gray-900">{item.detail}</p>
-                  <p className="text-xs text-muted mt-1">{item.sub}</p>
+                  <p className="font-semibold text-base text-gray-900">{item.detail}</p>
+                  <p className="text-sm text-muted mt-1">{item.sub}</p>
                 </div>
               );
             })}
@@ -113,11 +113,11 @@ const Contact = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-7 bg-white rounded-3xl border border-gray-100 p-7 sm:p-9 shadow-xs">
-              <h2 className="font-heading font-extrabold text-2xl text-primary mb-1">
-                Send Us a Message
+              <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-primary mb-1.5">
+                আমাদের মেসেজ পাঠান
               </h2>
-              <p className="text-muted text-sm mb-6">
-                Fill out the form below and our team will get back to you shortly.
+              <p className="text-gray-600 text-base mb-6">
+                নিচের ফর্মটি পূরণ করুন, আমাদের টিম খুব শীঘ্রই আপনার সাথে যোগাযোগ করবে।
               </p>
 
               {submitted ? (
@@ -125,119 +125,120 @@ const Contact = () => {
                   <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-2xl">
                     <FiCheckCircle />
                   </div>
-                  <h3 className="font-heading font-bold text-lg text-gray-900">
-                    Message Sent Successfully!
+                  <h3 className="font-heading font-bold text-xl text-gray-900">
+                    মেসেজ সফলভাবে পাঠানো হয়েছে!
                   </h3>
-                  <p className="text-sm text-gray-600">
-                    Thank you for contacting BagBazar. We will reply to you within 24 hours.
+                  <p className="text-base text-gray-600">
+                    BagBazar-এ যোগাযোগ করার জন্য ধন্যবাদ। ২৪ ঘণ্টার মধ্যে আমরা উত্তর দেব।
                   </p>
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="mt-2 px-5 py-2.5 rounded-xl bg-accent text-white text-xs font-semibold hover:opacity-90 transition cursor-pointer"
+                    className="mt-2 px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-semibold hover:opacity-90 transition cursor-pointer"
                   >
-                    Send Another Message
+                    আরেকটি মেসেজ পাঠান
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                        Your Name *
+                      <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                        আপনার নাম *
                       </label>
                       <input
                         type="text"
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="Enter your name"
-                        className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-accent focus:outline-none"
+                        placeholder="আপনার নাম লিখুন"
+                        className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base focus:border-accent focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                        Phone or Email *
+                      <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                        মোবাইল নাম্বার অথবা ইমেইল *
                       </label>
                       <input
                         type="text"
                         required
                         value={contact}
                         onChange={(e) => setContact(e.target.value)}
-                        placeholder="01XXXXXXXXX or email"
-                        className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-accent focus:outline-none"
+                        placeholder="01XXXXXXXXX অথবা ইমেইল"
+                        className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base focus:border-accent focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                      Subject
+                    <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                      বিষয়
                     </label>
                     <input
                       type="text"
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
-                      placeholder="Order inquiry, product question..."
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-accent focus:outline-none"
+                      placeholder="অর্ডার সংক্রান্ত বা পণ্যের তথ্য..."
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base focus:border-accent focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                      Message *
+                    <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                      মেসেজ *
                     </label>
                     <textarea
                       rows={4}
                       required
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Write your message here..."
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-accent focus:outline-none"
+                      placeholder="আপনার মেসেজ এখানে লিখুন..."
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base focus:border-accent focus:outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-accent hover:opacity-90 text-white font-bold text-sm shadow-md transition-all cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-accent hover:opacity-90 text-white font-bold text-base shadow-md transition-all cursor-pointer"
                   >
                     <FiSend />
-                    <span>Send Message</span>
+                    <span>মেসেজ পাঠান</span>
                   </button>
                 </form>
               )}
             </div>
 
             <div className="lg:col-span-5 space-y-5">
-              <div className="bg-white rounded-3xl border border-gray-100 p-7 shadow-xs space-y-4">
-                <h3 className="font-heading font-bold text-xl text-primary">
-                  Frequently Asked Questions
+              <div className="bg-white rounded-3xl border border-gray-100 p-7 sm:p-8 shadow-xs space-y-5">
+                <h3 className="font-heading font-bold text-2xl text-primary">
+                  সচরাচর জিজ্ঞাসিত প্রশ্ন
                 </h3>
-                <div className="space-y-4 text-sm">
-                  <div className="border-b border-gray-100 pb-3">
-                    <p className="font-bold text-gray-900 mb-1">
-                      How long does delivery take?
+                <div className="space-y-4">
+                  <div className="border-b border-gray-100 pb-4">
+                    <p className="font-bold text-base text-gray-900 mb-1.5">
+                      ডেলিভারি পেতে কত সময় লাগে?
                     </p>
-                    <p className="text-muted text-xs leading-relaxed">
-                      Inside Dhaka takes 24–48 hours. Outside Dhaka takes 2–4 working days via
-                      steadfast courier.
+                    <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
+                      ঢাকার ভিতরে ২৪–৪৮ ঘণ্টা এবং ঢাকার বাহিরে স্টেডফাস্ট কুরিয়ারের মাধ্যমে ২–৪
+                      কর্মদিবস সময় লাগে।
                     </p>
                   </div>
-                  <div className="border-b border-gray-100 pb-3">
-                    <p className="font-bold text-gray-900 mb-1">
-                      What payment methods are accepted?
+                  <div className="border-b border-gray-100 pb-4">
+                    <p className="font-bold text-base text-gray-900 mb-1.5">
+                      কীভাবে পেমেন্ট করা যায়?
                     </p>
-                    <p className="text-muted text-xs leading-relaxed">
-                      Cash on Delivery (COD), bKash, Nagad, Rocket, and Upay are all supported.
+                    <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
+                      ক্যাশ অন ডেলিভারি, বিকাশ, নগদ, রকেট এবং উপায়ের মাধ্যমে সহজেই পেমেন্ট করতে
+                      পারবেন।
                     </p>
                   </div>
                   <div>
-                    <p className="font-bold text-gray-900 mb-1">
-                      Can I exchange a product?
+                    <p className="font-bold text-base text-gray-900 mb-1.5">
+                      পণ্য এক্সচেঞ্জ করা যাবে কি?
                     </p>
-                    <p className="text-muted text-xs leading-relaxed">
-                      Yes, unused items in original condition can be exchanged within 7 days of
-                      delivery.
+                    <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
+                      হ্যাঁ, অব্যবহৃত ও অক্ষত অবস্থায় ডেলিভারি পাওয়ার ৭ দিনের মধ্যে এক্সচেঞ্জ করা
+                      যাবে।
                     </p>
                   </div>
                 </div>
