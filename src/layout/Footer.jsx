@@ -55,7 +55,8 @@ const Footer = () => {
               </Link>
 
               <p className="text-slate-300 text-sm leading-relaxed max-w-sm">
-                Your premier destination for high-quality backpacks, leather goods, travel luggage, and everyday bags crafted with elegance and durability.
+                Your premier destination for high-quality backpacks, leather goods, travel luggage,
+                and everyday bags crafted with elegance and durability.
               </p>
 
               <div className="space-y-2.5 text-sm text-slate-300 pt-2">
@@ -84,7 +85,7 @@ const Footer = () => {
                   <FiFacebook className="text-base" />
                 </a>
                 <a
-                  href="https://instagram.com"
+                  href="https://www.facebook.com/share/1FAYXnC7QX/"
                   target="_blank"
                   rel="noreferrer"
                   className="w-9 h-9 rounded-lg bg-white/10 hover:bg-accent text-white flex items-center justify-center transition-all"
@@ -174,7 +175,8 @@ const Footer = () => {
         <Container>
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
             <p>
-              &copy; {new Date().getFullYear()} <span className="text-white font-medium">BagBazar</span>. All rights reserved.
+              &copy; {new Date().getFullYear()}{' '}
+              <span className="text-white font-medium">BagBazar</span>. All rights reserved.
             </p>
 
             <FooterPaymentLogos />
