@@ -1,4 +1,5 @@
 import { getSingleProduct, getProduct } from '@/actions/server/product';
+import { getProductReviewsAction } from '@/actions/server/review';
 import ProductDetailsClient from '@/components/ProductDetailsClient';
 import { notFound } from 'next/navigation';
 
@@ -39,8 +40,11 @@ export default async function ProductDetailPage({ params }) {
     notFound();
   }
 
-  const allProducts = (await getProduct()) || [];
-  const relatedProducts = allProducts
+  const [allProducts, reviews] = await Promise.all([
+    getProduct(),
+    getProductReviewsAction(id),
+  ]);
+  const relatedProducts = (allProducts || [])
     .filter((p) => p._id.toString() !== id && p.category === product.category)
     .slice(0, 4);
 
@@ -68,7 +72,11 @@ export default async function ProductDetailPage({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />
-      <ProductDetailsClient product={product} relatedProducts={relatedProducts} />
+      <ProductDetailsClient
+        product={product}
+        relatedProducts={relatedProducts}
+        initialReviews={reviews}
+      />
     </>
   );
 }

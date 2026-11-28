@@ -2,8 +2,9 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { FiShoppingCart, FiArrowLeft, FiCheck, FiCheckCircle, FiHeart, FiMinus, FiPlus, FiLoader } from 'react-icons/fi';
+import { FiShoppingCart, FiArrowLeft, FiCheck, FiCheckCircle, FiHeart, FiMinus, FiPlus, FiLoader, FiStar, FiMapPin } from 'react-icons/fi';
 import ProductCard from './ProductCard';
+import ReviewForm from './ReviewForm';
 import { useShop } from '@/context/ShopContext';
 
 const colorHexMap = {
@@ -22,7 +23,7 @@ const defaultHighlights = [
   { title: 'Smart Zips', subtitle: 'সহজে খোলা-বন্ধ' },
 ];
 
-export default function ProductDetailsClient({ product, relatedProducts = [] }) {
+export default function ProductDetailsClient({ product, relatedProducts = [], initialReviews = [] }) {
   const highlights =
     Array.isArray(product.highlights) && product.highlights.length > 0
       ? product.highlights
@@ -36,7 +37,14 @@ export default function ProductDetailsClient({ product, relatedProducts = [] }) 
   const [quantity, setQuantity] = useState(1);
   const [adding, setAdding] = useState(false);
   const [buying, setBuying] = useState(false);
+  const [reviews, setReviews] = useState(initialReviews);
+  const [showReviewForm, setShowReviewForm] = useState(false);
   const wished = isFavorite(product._id);
+
+  const avgRating =
+    reviews.length > 0
+      ? (reviews.reduce((sum, r) => sum + (Number(r.rating) || 5), 0) / reviews.length).toFixed(1)
+      : null;
 
   const discount =
     product.oldPrice && product.oldPrice > product.price
@@ -286,14 +294,23 @@ export default function ProductDetailsClient({ product, relatedProducts = [] }) 
               <button
                 type="button"
                 disabled={!product.inStock || adding || buying}
-                onClick={async () => {
+                onClick={() => {
                   setBuying(true);
-                  try {
-                    await addToCart(product, { color: selectedColor, size: selectedSize, quantity });
-                    router.push('/checkout');
-                  } finally {
-                    setBuying(false);
+                  const buyNowItem = {
+                    key: `${product._id}-${selectedColor || 'default'}-${selectedSize || 'default'}`,
+                    productId: product._id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.images?.[0] || null,
+                    category: product.category,
+                    selectedColor: selectedColor || 'Standard',
+                    selectedSize: selectedSize || 'Standard',
+                    quantity,
+                  };
+                  if (typeof window !== 'undefined') {
+                    window.sessionStorage.setItem('bagbazar_buy_now', JSON.stringify([buyNowItem]));
                   }
+                  router.push('/checkout?mode=buy-now');
                 }}
                 className="flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-gray-900 hover:bg-gray-800 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-sm shadow-md transition-all cursor-pointer"
               >
@@ -382,6 +399,108 @@ export default function ProductDetailsClient({ product, relatedProducts = [] }) 
             )}
           </div>
         )}
+
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-8 mb-12 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-100 pb-4">
+            <div>
+              <h2 className="font-heading font-extrabold text-xl sm:text-2xl text-primary">
+                ক্রেতাদের রিভিউ ({reviews.length})
+              </h2>
+              {avgRating && (
+                <div className="flex items-center gap-2 mt-1 text-sm text-gray-600">
+                  <div className="flex text-amber-400">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <FiStar
+                        key={i}
+                        className={i < Math.round(Number(avgRating)) ? 'fill-amber-400' : 'text-gray-300'}
+                      />
+                    ))}
+                  </div>
+                  <span className="font-bold text-gray-900">{avgRating} / 5.0</span>
+                </div>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowReviewForm((v) => !v)}
+              className="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+            >
+              {showReviewForm ? 'ফর্ম বন্ধ করুন' : 'রিভিউ লিখুন'}
+            </button>
+          </div>
+
+          {showReviewForm && (
+            <div className="bg-gray-50 rounded-2xl border border-gray-200 p-5">
+              <ReviewForm
+                productId={product._id}
+                productName={product.name}
+                onSuccess={(newReview) => {
+                  setReviews((prev) => [newReview, ...prev]);
+                  setShowReviewForm(false);
+                }}
+              />
+            </div>
+          )}
+
+          {reviews.length === 0 ? (
+            <p className="text-sm text-gray-500 py-4 text-center">
+              এই পণ্যে এখনো কোনো রিভিউ নেই। পণ্যটি কিনে প্রথম রিভিউ দিন!
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {reviews.map((rev, idx) => (
+                <div
+                  key={rev._id || idx}
+                  className="rounded-2xl border border-gray-100 bg-gray-50/70 p-5 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      {rev.userImage ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={rev.userImage}
+                          alt={rev.userName}
+                          referrerPolicy="no-referrer"
+                          className="w-11 h-11 rounded-full object-cover border border-gray-200 shrink-0"
+                        />
+                      ) : (
+                        <div className="w-11 h-11 rounded-full bg-orange-100 text-orange-600 font-bold flex items-center justify-center shrink-0">
+                          {(rev.userName || 'U').charAt(0).toUpperCase()}
+                        </div>
+                      )}
+                      <div className="min-w-0">
+                        <p className="font-bold text-sm text-gray-900 truncate">{rev.userName}</p>
+                        <p className="text-xs text-gray-500 flex items-center gap-1">
+                          <FiMapPin className="text-orange-500 shrink-0" />
+                          <span>জেলা: {rev.district}</span>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col items-end gap-1 shrink-0">
+                      <div className="flex items-center gap-0.5 text-amber-400 text-xs">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <FiStar
+                            key={i}
+                            className={i < (Number(rev.rating) || 5) ? 'fill-amber-400' : 'text-gray-300'}
+                          />
+                        ))}
+                      </div>
+                      {rev.verifiedBuyer && (
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
+                          Verified Buyer
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <p className="text-sm text-gray-700 leading-relaxed">{rev.comment}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
 
         {relatedProducts.length > 0 && (
           <div>

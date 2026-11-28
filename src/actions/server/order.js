@@ -35,7 +35,9 @@ export async function createOrderAction(orderData) {
     };
 
     await dbConnect(collections.ORDER).insertOne(doc);
-    await dbConnect(collections.CART).deleteMany({ sessionId });
+    if (!orderData.isBuyNow) {
+      await dbConnect(collections.CART).deleteMany({ sessionId });
+    }
 
     const [emailResult, smsResult] = await Promise.all([
       sendOrderConfirmationEmail(doc),

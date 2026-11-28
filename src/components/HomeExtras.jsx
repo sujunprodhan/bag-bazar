@@ -10,6 +10,7 @@ import {
   FiZap,
 } from 'react-icons/fi';
 import Container from '@/layout/Container';
+import { getLatestReviewsAction } from '@/actions/server/review';
 
 const trustFeatures = [
   {
@@ -61,7 +62,26 @@ const testimonials = [
   },
 ];
 
-export default function HomeExtras() {
+export default async function HomeExtras() {
+  const realReviews = await getLatestReviewsAction(6);
+  const mappedReal = realReviews.map((r) => ({
+    name: r.userName,
+    location: `জেলা: ${r.district}`,
+    product: r.productName,
+    avatar: r.userImage || null,
+    quote: r.comment,
+    rating: Number(r.rating) || 5,
+  }));
+
+  const displayTestimonials =
+    mappedReal.length >= 3 ? mappedReal.slice(0, 6) : [...mappedReal, ...testimonials].slice(0, 3);
+
+  const avgRating =
+    mappedReal.length > 0
+      ? (
+          mappedReal.reduce((sum, r) => sum + (Number(r.rating) || 5), 0) / mappedReal.length
+        ).toFixed(1)
+      : '৪.৯';
   return (
     <>
       <section className="py-14 bg-gray-50">
@@ -157,12 +177,12 @@ export default function HomeExtras() {
                   <FiStar key={i} className="fill-amber-400" />
                 ))}
               </div>
-              <span>৪.৯ / ৫.০ গড় রেটিং</span>
+              <span>{avgRating} / ৫.০ গড় রেটিং</span>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {testimonials.map((review, idx) => (
+            {displayTestimonials.map((review, idx) => (
               <div
                 key={idx}
                 className="bg-white rounded-2xl border border-gray-100 p-6 shadow-xs flex flex-col justify-between gap-4"
@@ -170,7 +190,10 @@ export default function HomeExtras() {
                 <div className="space-y-3">
                   <div className="flex items-center gap-1 text-amber-400 text-sm">
                     {Array.from({ length: 5 }).map((_, i) => (
-                      <FiStar key={i} className="fill-amber-400" />
+                      <FiStar
+                        key={i}
+                        className={i < (review.rating || 5) ? 'fill-amber-400' : 'text-gray-300'}
+                      />
                     ))}
                   </div>
                   <p className="text-gray-600 text-sm leading-relaxed">
@@ -179,18 +202,25 @@ export default function HomeExtras() {
                 </div>
                 <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-3 min-w-0">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={review.avatar}
-                      alt={review.name}
-                      className="w-10 h-10 rounded-full object-cover border border-gray-200 shrink-0"
-                    />
+                    {review.avatar ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={review.avatar}
+                        alt={review.name}
+                        referrerPolicy="no-referrer"
+                        className="w-10 h-10 rounded-full object-cover border border-gray-200 shrink-0"
+                      />
+                    ) : (
+                      <div className="w-10 h-10 rounded-full bg-orange-100 text-orange-600 font-bold flex items-center justify-center shrink-0">
+                        {(review.name || 'U').charAt(0).toUpperCase()}
+                      </div>
+                    )}
                     <div className="min-w-0">
                       <p className="font-bold text-sm text-primary truncate">{review.name}</p>
                       <p className="text-xs text-muted">{review.location}</p>
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-orange-50 text-accent text-[11px] font-semibold shrink-0">
+                  <span className="px-2.5 py-1 rounded-full bg-orange-50 text-accent text-[11px] font-semibold shrink-0 max-w-[140px] truncate">
                     {review.product}
                   </span>
                 </div>

@@ -17,6 +17,7 @@ import {
 import Container from '@/layout/Container';
 import ProductCard from '@/components/ProductCard';
 import InvoiceActions from '@/components/InvoiceActions';
+import ReviewForm from '@/components/ReviewForm';
 import { setUserPasswordAction } from '@/actions/server/auth';
 
 const statusColors = {
@@ -30,6 +31,7 @@ const statusColors = {
 
 export default function UserDashboardClient({ user, initialData }) {
   const [activeTab, setActiveTab] = useState('overview');
+  const [reviewTarget, setReviewTarget] = useState(null);
   const [imgError, setImgError] = useState(false);
   const { orders = [], favorites = [], cartCount = 0 } = initialData || {};
   const [hasPassword, setHasPassword] = useState(Boolean(initialData?.hasPassword));
@@ -386,29 +388,54 @@ export default function UserDashboardClient({ user, initialData }) {
                         <div className="space-y-2 text-xs text-gray-600">
                           {order.items?.map((item, idx) => {
                             const imgSrc = item.image || item.images?.[0];
+                            const targetKey = `${order._id}-${item.productId || item._id || idx}`;
+                            const isReviewOpen = reviewTarget === targetKey;
                             return (
-                              <div key={idx} className="flex items-center justify-between gap-3">
-                                <div className="flex items-center gap-2.5 min-w-0">
-                                  {imgSrc ? (
-                                    <img
-                                      src={imgSrc}
-                                      alt={item.name}
-                                      referrerPolicy="no-referrer"
-                                      className="w-10 h-10 rounded-lg object-cover border border-gray-200 bg-white shrink-0"
-                                    />
-                                  ) : (
-                                    <div className="w-10 h-10 rounded-lg bg-gray-100 border border-gray-200 flex items-center justify-center text-gray-400 shrink-0">
-                                      <FiPackage />
-                                    </div>
-                                  )}
-                                  <span className="truncate">
-                                    {item.name} × {item.quantity} ({item.selectedColor},{' '}
-                                    {item.selectedSize})
-                                  </span>
+                              <div key={idx} className="space-y-2">
+                                <div className="flex items-center justify-between gap-3">
+                                  <div className="flex items-center gap-2.5 min-w-0">
+                                    {imgSrc ? (
+                                      <img
+                                        src={imgSrc}
+                                        alt={item.name}
+                                        referrerPolicy="no-referrer"
+                                        className="w-10 h-10 rounded-lg object-cover border border-gray-200 bg-white shrink-0"
+                                      />
+                                    ) : (
+                                      <div className="w-10 h-10 rounded-lg bg-gray-100 border border-gray-200 flex items-center justify-center text-gray-400 shrink-0">
+                                        <FiPackage />
+                                      </div>
+                                    )}
+                                    <span className="truncate">
+                                      {item.name} × {item.quantity} ({item.selectedColor},{' '}
+                                      {item.selectedSize})
+                                    </span>
+                                  </div>
+                                  <div className="flex items-center gap-2 shrink-0">
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        setReviewTarget(isReviewOpen ? null : targetKey)
+                                      }
+                                      className="px-2.5 py-1 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-600 font-semibold text-[11px] transition cursor-pointer"
+                                    >
+                                      {isReviewOpen ? 'Close' : 'Review'}
+                                    </button>
+                                    <span className="font-semibold text-gray-900">
+                                      ৳{((item.price || 0) * (item.quantity || 1)).toLocaleString()}
+                                    </span>
+                                  </div>
                                 </div>
-                                <span className="font-semibold text-gray-900 shrink-0">
-                                  ৳{((item.price || 0) * (item.quantity || 1)).toLocaleString()}
-                                </span>
+                                {isReviewOpen && (
+                                  <div className="bg-white rounded-xl border border-gray-200 p-4">
+                                    <ReviewForm
+                                      productId={item.productId || item._id}
+                                      productName={item.name}
+                                      orderId={order.orderId}
+                                      defaultName={user?.name || order.name || ''}
+                                    />
+                                  </div>
+                                )}
                               </div>
                             );
                           })}

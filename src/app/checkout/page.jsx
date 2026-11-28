@@ -1,6 +1,7 @@
 'use client';
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import {
   FiCheckCircle,
@@ -14,6 +15,7 @@ import {
 import { useShop } from '@/context/ShopContext';
 import Container from '@/layout/Container';
 import InvoiceActions from '@/components/InvoiceActions';
+import ReviewForm from '@/components/ReviewForm';
 import { PaymentMethodLogo } from '@/components/PaymentLogos';
 import { createOrderAction } from '@/actions/server/order';
 import { getPaymentSettingsAction } from '@/actions/server/settings';
@@ -65,9 +67,29 @@ const paymentMethods = [
   },
 ];
 
-export default function CheckoutPage() {
+function CheckoutContent() {
   const { data: session } = useSession();
+  const searchParams = useSearchParams();
+  const isBuyNow = searchParams.get('mode') === 'buy-now';
   const { cart, cartTotal, setCartDirect } = useShop();
+
+  const rawBuyNow = useSyncExternalStore(
+    () => () => {},
+    () =>
+      typeof window !== 'undefined'
+        ? window.sessionStorage.getItem('bagbazar_buy_now') || '[]'
+        : '[]',
+    () => '[]'
+  );
+  const buyNowItems = useMemo(() => {
+    if (!isBuyNow) return [];
+    try {
+      const parsed = JSON.parse(rawBuyNow);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }, [isBuyNow, rawBuyNow]);
 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -81,6 +103,7 @@ export default function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false);
   const [confirmedOrder, setConfirmedOrder] = useState(null);
   const [smsSent, setSmsSent] = useState(false);
+  const [reviewingItemKey, setReviewingItemKey] = useState(null);
   const [paymentSettings, setPaymentSettings] = useState(null);
   const [copiedNumber, setCopiedNumber] = useState(false);
 
@@ -97,6 +120,10 @@ export default function CheckoutPage() {
   }, []);
 
   const effectiveEmail = session?.user?.email || '';
+  const checkoutItems = isBuyNow ? buyNowItems : cart;
+  const checkoutSubtotal = isBuyNow
+    ? buyNowItems.reduce((sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 1), 0)
+    : cartTotal;
 
   const resolvedPaymentMethods = paymentMethods
     .map((m) => {
@@ -114,7 +141,7 @@ export default function CheckoutPage() {
     .filter((m) => m.enabled);
 
   const deliveryFee = area === 'dhaka' ? 60 : 120;
-  const grandTotal = cartTotal + deliveryFee;
+  const grandTotal = checkoutSubtotal + deliveryFee;
   const activePayment =
     resolvedPaymentMethods.find((m) => m.id === paymentMethod) || resolvedPaymentMethods[0];
 
@@ -151,10 +178,11 @@ export default function CheckoutPage() {
       paymentName: activePayment.name,
       senderNumber: paymentMethod === 'cod' ? null : senderNumber,
       trxId: paymentMethod === 'cod' ? null : trxId,
-      items: cart,
-      subtotal: cartTotal,
+      items: checkoutItems,
+      subtotal: checkoutSubtotal,
       deliveryFee,
       total: grandTotal,
+      isBuyNow,
     });
     setSubmitting(false);
 
@@ -163,7 +191,13 @@ export default function CheckoutPage() {
       return;
     }
 
-    setCartDirect([]);
+    if (isBuyNow) {
+      if (typeof window !== 'undefined') {
+        window.sessionStorage.removeItem('bagbazar_buy_now');
+      }
+    } else {
+      setCartDirect([]);
+    }
     setConfirmedOrder(res.order);
     setSmsSent(Boolean(res.smsSent));
   };
@@ -230,6 +264,47 @@ export default function CheckoutPage() {
               <InvoiceActions order={confirmedOrder} />
             </div>
 
+            {Array.isArray(confirmedOrder.items) && confirmedOrder.items.length > 0 && (
+              <div className="bg-orange-50/60 border border-orange-200/80 rounded-2xl p-5 text-left space-y-3">
+                <p className="font-heading font-bold text-sm text-gray-900">
+                  কেনা পণ্যের রিভিউ দিন (ঐচ্ছিক)
+                </p>
+                <div className="space-y-3">
+                  {confirmedOrder.items.map((item, idx) => {
+                    const itemKey = `${item.productId || item._id || idx}`;
+                    const isOpen = reviewingItemKey === itemKey;
+                    return (
+                      <div
+                        key={itemKey}
+                        className="bg-white rounded-xl border border-gray-100 p-3.5 space-y-3"
+                      >
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="text-xs sm:text-sm font-semibold text-gray-800 truncate">
+                            {item.name}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setReviewingItemKey(isOpen ? null : itemKey)}
+                            className="px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition cursor-pointer shrink-0"
+                          >
+                            {isOpen ? 'বন্ধ করুন' : 'রিভিউ দিন'}
+                          </button>
+                        </div>
+                        {isOpen && (
+                          <ReviewForm
+                            productId={item.productId || item._id}
+                            productName={item.name}
+                            orderId={confirmedOrder.orderId}
+                            defaultName={confirmedOrder.name}
+                          />
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             <div className="flex flex-col sm:flex-row gap-3 pt-1 justify-center">
               <Link
                 href="/product"
@@ -250,7 +325,7 @@ export default function CheckoutPage() {
     );
   }
 
-  if (cart.length === 0) {
+  if (checkoutItems.length === 0) {
     return (
       <div className="bg-gray-50 min-h-screen py-14">
         <Container>
@@ -492,11 +567,11 @@ export default function CheckoutPage() {
           <div className="lg:col-span-5">
             <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-xs sticky top-24 space-y-5">
               <h2 className="font-heading font-bold text-lg text-gray-900 border-b border-gray-100 pb-3">
-                অর্ডার বিস্তারিত ({cart.length} টি পণ্য)
+                অর্ডার বিস্তারিত ({checkoutItems.length} টি পণ্য)
               </h2>
 
               <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
-                {cart.map((item) => (
+                {checkoutItems.map((item) => (
                   <div key={item.key} className="flex items-center justify-between gap-3 text-sm">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-12 h-12 rounded-lg bg-gray-50 border border-gray-100 overflow-hidden shrink-0">
@@ -527,7 +602,7 @@ export default function CheckoutPage() {
                 <div className="flex justify-between text-gray-600">
                   <span>প্রোডাক্টের দাম:</span>
                   <span className="font-semibold text-gray-900">
-                    ৳{cartTotal.toLocaleString()}
+                    ৳{checkoutSubtotal.toLocaleString()}
                   </span>
                 </div>
                 <div className="flex justify-between text-gray-600">
@@ -554,5 +629,13 @@ export default function CheckoutPage() {
         </form>
       </Container>
     </div>
+  );
+}
+
+export default function CheckoutPage() {
+  return (
+    <Suspense fallback={<div className="bg-gray-50 min-h-screen py-14" />}>
+      <CheckoutContent />
+    </Suspense>
   );
 }

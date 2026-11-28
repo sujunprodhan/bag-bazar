@@ -574,24 +574,45 @@ export default function AdminDashboardClient({ user, initialData }) {
                         key={order._id}
                         className="rounded-xl border border-gray-100 bg-gray-50/70 p-4 space-y-3"
                       >
-                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                          <div className="space-y-1 text-xs">
+                        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                          <div className="space-y-1.5 text-xs">
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="font-bold text-sm text-primary">
                                 #{order.orderId}
                               </span>
                               <span className="text-muted">• {order.paymentName}</span>
+                              {order.senderNumber && (
+                                <span className="px-2 py-0.5 rounded bg-white border border-gray-200 text-[11px] font-medium text-gray-700">
+                                  Sender: {order.senderNumber}
+                                </span>
+                              )}
                               {order.trxId && (
                                 <span className="px-2 py-0.5 rounded bg-white border border-gray-200 font-mono text-[11px]">
                                   TrxID: {order.trxId}
                                 </span>
                               )}
+                              {order.createdAt && (
+                                <span className="text-[11px] text-muted">
+                                  • {new Date(order.createdAt).toLocaleString('en-BD')}
+                                </span>
+                              )}
                             </div>
-                            <p className="text-gray-700 font-medium">
-                              {order.name} ({order.phone}) — {order.address}
+                            <p className="text-gray-800 font-semibold">
+                              Customer: {order.name} • Phone: {order.phone}
+                              {order.userEmail ? ` • ${order.userEmail}` : ''}
                             </p>
+                            <p className="text-gray-600">
+                              Area: <strong>{order.area || 'N/A'}</strong> — Address: {order.address}
+                            </p>
+                            {order.note && (
+                              <p className="text-amber-700 bg-amber-50/70 border border-amber-200/70 rounded-md px-2.5 py-1 inline-block">
+                                Note: {order.note}
+                              </p>
+                            )}
                             <p className="text-muted">
-                              {order.items?.length || 0} item(s) • Total:{' '}
+                              {order.items?.length || 0} item(s) • Subtotal: ৳
+                              {Number(order.subtotal || 0).toLocaleString()} + Delivery: ৳
+                              {Number(order.deliveryFee || 0).toLocaleString()} • Total:{' '}
                               <strong className="text-accent">
                                 ৳{Number(order.total || 0).toLocaleString()}
                               </strong>
