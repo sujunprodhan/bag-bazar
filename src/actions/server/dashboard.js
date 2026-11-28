@@ -70,16 +70,18 @@ export async function getAdminDashboardData() {
   try {
     await requireAdmin();
 
-    const [orders, products, users, chatThreads, paymentSettings] = await Promise.all([
-      dbConnect(collections.ORDER).find().sort({ createdAt: -1 }).toArray(),
-      dbConnect(collections.PRODUCT).find().sort({ _id: -1 }).toArray(),
-      dbConnect(collections.USER)
-        .find({}, { projection: { password: 0 } })
-        .sort({ createdAt: -1 })
-        .toArray(),
-      getAdminChatThreadsAction(),
-      getPaymentSettingsAction(),
-    ]);
+    const [orders, products, users, chatThreads, paymentSettings, contactMessages] =
+      await Promise.all([
+        dbConnect(collections.ORDER).find().sort({ createdAt: -1 }).toArray(),
+        dbConnect(collections.PRODUCT).find().sort({ _id: -1 }).toArray(),
+        dbConnect(collections.USER)
+          .find({}, { projection: { password: 0 } })
+          .sort({ createdAt: -1 })
+          .toArray(),
+        getAdminChatThreadsAction(),
+        getPaymentSettingsAction(),
+        dbConnect(collections.CONTACT).find().sort({ createdAt: -1 }).toArray(),
+      ]);
 
     const totalRevenue = orders
       .filter((o) => o.status !== 'cancelled')
@@ -100,6 +102,7 @@ export async function getAdminDashboardData() {
       users: JSON.parse(JSON.stringify(users)),
       chatThreads: chatThreads || [],
       paymentSettings,
+      contactMessages: JSON.parse(JSON.stringify(contactMessages)),
     };
   } catch (error) {
     console.error('Error loading admin dashboard:', error);
@@ -321,5 +324,33 @@ export async function deleteUserAction(userId) {
   } catch (error) {
     console.error('Error deleting user:', error);
     return { success: false, error: 'Failed to delete user' };
+  }
+}
+
+export async function updateContactStatusAction(contactId, status) {
+  try {
+    await requireAdmin();
+    if (!['unread', 'read', 'replied'].includes(status)) {
+      return { success: false, error: 'Invalid status' };
+    }
+    await dbConnect(collections.CONTACT).updateOne(
+      { _id: new ObjectId(contactId) },
+      { $set: { status, updatedAt: new Date() } }
+    );
+    return { success: true };
+  } catch (error) {
+    console.error('Error updating contact status:', error);
+    return { success: false, error: 'Failed to update contact status' };
+  }
+}
+
+export async function deleteContactMessageAction(contactId) {
+  try {
+    await requireAdmin();
+    await dbConnect(collections.CONTACT).deleteOne({ _id: new ObjectId(contactId) });
+    return { success: true };
+  } catch (error) {
+    console.error('Error deleting contact message:', error);
+    return { success: false, error: 'Failed to delete contact message' };
   }
 }

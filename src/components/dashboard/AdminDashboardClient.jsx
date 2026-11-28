@@ -18,6 +18,7 @@ import {
   FiSend,
   FiEdit2,
   FiCreditCard,
+  FiMail,
 } from 'react-icons/fi';
 import Container from '@/layout/Container';
 import { PaymentMethodLogo } from '@/components/PaymentLogos';
@@ -30,6 +31,8 @@ import {
   deleteProductAction,
   updateUserRoleAction,
   deleteUserAction,
+  updateContactStatusAction,
+  deleteContactMessageAction,
 } from '@/actions/server/dashboard';
 import {
   getAdminChatThreadsAction,
@@ -86,6 +89,7 @@ export default function AdminDashboardClient({ user, initialData }) {
   const [orders, setOrders] = useState(initialData?.orders || []);
   const [products, setProducts] = useState(initialData?.products || []);
   const [users, setUsers] = useState(initialData?.users || []);
+  const [contactMessages, setContactMessages] = useState(initialData?.contactMessages || []);
   const [chatThreads, setChatThreads] = useState(initialData?.chatThreads || []);
   const [selectedThreadId, setSelectedThreadId] = useState(
     initialData?.chatThreads?.[0]?.conversationId || null
@@ -174,6 +178,26 @@ export default function AdminDashboardClient({ user, initialData }) {
       showNotice('Payment numbers saved! Checkout will now show your updated numbers.');
     } else {
       showNotice(res?.error || 'Failed to save payment settings');
+    }
+  };
+
+  const unreadContacts = contactMessages.filter((c) => c.status === 'unread').length;
+
+  const handleContactStatus = async (contactId, status) => {
+    setContactMessages((prev) =>
+      prev.map((c) => (c._id === contactId ? { ...c, status } : c))
+    );
+    const res = await updateContactStatusAction(contactId, status);
+    if (res?.success) {
+      showNotice(`Contact message marked as "${status}"`);
+    }
+  };
+
+  const handleDeleteContact = async (contactId) => {
+    setContactMessages((prev) => prev.filter((c) => c._id !== contactId));
+    const res = await deleteContactMessageAction(contactId);
+    if (res?.success) {
+      showNotice('Contact message deleted');
     }
   };
 
@@ -335,6 +359,11 @@ export default function AdminDashboardClient({ user, initialData }) {
       id: 'chat',
       label: unreadChatCount > 0 ? `Live Chat (${unreadChatCount})` : 'Live Chat',
       icon: FiMessageSquare,
+    },
+    {
+      id: 'contacts',
+      label: unreadContacts > 0 ? `Contact Messages (${unreadContacts})` : 'Contact Messages',
+      icon: FiMail,
     },
     { id: 'payments', label: 'Payment Numbers', icon: FiCreditCard },
   ];
@@ -1158,6 +1187,96 @@ export default function AdminDashboardClient({ user, initialData }) {
                     </div>
                   )}
                 </div>
+              </div>
+            )}
+
+            {activeTab === 'contacts' && (
+              <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-xs space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="font-heading font-bold text-xl text-primary">
+                      Contact Form Messages
+                    </h2>
+                    <p className="text-xs text-muted mt-0.5">
+                      Messages submitted from the Contact Us page (also emailed to you).
+                    </p>
+                  </div>
+                  <span className="text-xs font-semibold text-gray-500">
+                    Total: {contactMessages.length}
+                  </span>
+                </div>
+
+                {contactMessages.length === 0 ? (
+                  <p className="text-sm text-muted py-8 text-center">No contact messages yet.</p>
+                ) : (
+                  <div className="space-y-3">
+                    {contactMessages.map((msg) => (
+                      <div
+                        key={msg._id}
+                        className={`rounded-xl border p-4 space-y-2.5 ${
+                          msg.status === 'unread'
+                            ? 'bg-orange-50/40 border-orange-200'
+                            : 'bg-gray-50/70 border-gray-100'
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-start justify-between gap-3">
+                          <div>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="font-bold text-sm text-primary">{msg.name}</span>
+                              <span className="text-xs text-accent font-semibold">{msg.email}</span>
+                              <span
+                                className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                                  msg.status === 'unread'
+                                    ? 'bg-amber-100 text-amber-800'
+                                    : msg.status === 'replied'
+                                      ? 'bg-emerald-100 text-emerald-700'
+                                      : 'bg-gray-200 text-gray-700'
+                                }`}
+                              >
+                                {msg.status || 'unread'}
+                              </span>
+                            </div>
+                            <p className="text-xs font-semibold text-gray-700 mt-1">
+                              Subject: {msg.subject || 'সাধারণ জিজ্ঞাসা'}
+                            </p>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-2 shrink-0">
+                            <a
+                              href={`mailto:${msg.email}?subject=${encodeURIComponent(`Re: ${msg.subject || 'BagBazar Inquiry'}`)}`}
+                              onClick={() => handleContactStatus(msg._id, 'replied')}
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold hover:opacity-90 transition"
+                            >
+                              <FiMail className="text-xs" />
+                              <span>Reply Email</span>
+                            </a>
+                            <select
+                              value={msg.status || 'unread'}
+                              onChange={(e) => handleContactStatus(msg._id, e.target.value)}
+                              className="px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs font-semibold text-primary focus:border-accent focus:outline-none capitalize cursor-pointer"
+                            >
+                              <option value="unread">unread</option>
+                              <option value="read">read</option>
+                              <option value="replied">replied</option>
+                            </select>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteContact(msg._id)}
+                              aria-label="Delete message"
+                              className="p-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                            >
+                              <FiTrash2 className="text-sm" />
+                            </button>
+                          </div>
+                        </div>
+
+                        <p className="text-xs sm:text-sm text-gray-700 bg-white rounded-lg p-3 border border-gray-100 whitespace-pre-line">
+                          {msg.message}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 

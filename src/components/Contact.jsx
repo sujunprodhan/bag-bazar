@@ -10,6 +10,9 @@ import {
   FiCheckCircle,
 } from 'react-icons/fi';
 import Container from '@/layout/Container';
+import { submitContactMessageAction } from '@/actions/server/contact';
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const contactCards = [
   {
@@ -40,17 +43,47 @@ const contactCards = [
 
 const Contact = () => {
   const [name, setName] = useState('');
-  const [contact, setContact] = useState('');
+  const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const [formError, setFormError] = useState('');
+  const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!name.trim() || !contact.trim() || !message.trim()) return;
+    setFormError('');
+
+    const cleanEmail = email.trim();
+    if (!name.trim() || !cleanEmail || !message.trim()) {
+      setFormError('অনুগ্রহ করে আপনার নাম, ইমেইল এবং মেসেজ লিখুন।');
+      return;
+    }
+
+    if (!EMAIL_REGEX.test(cleanEmail)) {
+      setFormError(
+        'অনুগ্রহ করে মোবাইল নাম্বার নয়, শুধুমাত্র সঠিক ইমেইল অ্যাড্রেস দিন (যেমন: name@gmail.com)।'
+      );
+      return;
+    }
+
+    setSending(true);
+    const res = await submitContactMessageAction({
+      name: name.trim(),
+      email: cleanEmail,
+      subject: subject.trim(),
+      message: message.trim(),
+    });
+    setSending(false);
+
+    if (!res?.success) {
+      setFormError(res?.error || 'মেসেজ পাঠানো যায়নি। আবার চেষ্টা করুন।');
+      return;
+    }
+
     setSubmitted(true);
     setName('');
-    setContact('');
+    setEmail('');
     setSubject('');
     setMessage('');
   };
@@ -140,7 +173,7 @@ const Contact = () => {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} noValidate className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-semibold text-gray-700 mb-1.5">
@@ -157,16 +190,22 @@ const Contact = () => {
                     </div>
                     <div>
                       <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                        মোবাইল নাম্বার অথবা ইমেইল *
+                        ইমেইল অ্যাড্রেস *
                       </label>
                       <input
-                        type="text"
+                        type="email"
                         required
-                        value={contact}
-                        onChange={(e) => setContact(e.target.value)}
-                        placeholder="01XXXXXXXXX অথবা ইমেইল"
+                        value={email}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          if (formError) setFormError('');
+                        }}
+                        placeholder="you@example.com"
                         className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base focus:border-accent focus:outline-none"
                       />
+                      <p className="text-xs text-gray-500 mt-1">
+                        শুধুমাত্র ইমেইল অ্যাড্রেস দিন (মোবাইল নাম্বার নয়)
+                      </p>
                     </div>
                   </div>
 
@@ -197,12 +236,19 @@ const Contact = () => {
                     />
                   </div>
 
+                  {formError && (
+                    <div className="rounded-xl bg-amber-50 border border-amber-300 text-amber-800 px-4 py-3 text-sm font-semibold">
+                      {formError}
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-accent hover:opacity-90 text-white font-bold text-base shadow-md transition-all cursor-pointer"
+                    disabled={sending}
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-accent hover:opacity-90 disabled:opacity-60 text-white font-bold text-base shadow-md transition-all cursor-pointer"
                   >
                     <FiSend />
-                    <span>মেসেজ পাঠান</span>
+                    <span>{sending ? 'পাঠানো হচ্ছে...' : 'মেসেজ পাঠান'}</span>
                   </button>
                 </form>
               )}

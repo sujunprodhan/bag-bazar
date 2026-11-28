@@ -41,6 +41,11 @@ const baseUrl =
 
 export const metadata = {
   metadataBase: new URL(baseUrl),
+  icons: {
+    icon: '/icon.svg',
+    shortcut: '/icon.svg',
+    apple: '/icon.svg',
+  },
   title: {
     default: 'BagBazar | Premium Bags, Backpacks & Luggage Store in Bangladesh',
     template: '%s | BagBazar',
@@ -69,12 +74,14 @@ export const metadata = {
     title: 'BagBazar | Premium Bags, Backpacks & Luggage Store in Bangladesh',
     description:
       'Discover durable backpacks, travel bags, ladies bags, school bags & luggage at BagBazar with Cash on Delivery nationwide.',
+    images: [{ url: '/bagbazarhero1.webp', alt: 'BagBazar Premium Bags Store' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'BagBazar | Premium Bags & Luggage Store',
     description:
       'Shop backpacks, travel bags, ladies handbags, school bags & baby bags in Bangladesh.',
+    images: ['/bagbazarhero1.webp'],
   },
   robots: {
     index: true,
@@ -109,7 +116,7 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${inter.variable} ${poppins.variable} ${hindSiliguri.variable} ${notoSansBengali.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

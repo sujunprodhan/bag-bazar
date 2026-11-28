@@ -15,7 +15,7 @@ function getTransporter() {
   });
 }
 
-async function sendMailSafe({ to, subject, html, logLabel }) {
+async function sendMailSafe({ to, replyTo, subject, html, logLabel }) {
   if (!to) return { sent: false, reason: 'No recipient email' };
 
   const transporter = getTransporter();
@@ -28,6 +28,7 @@ async function sendMailSafe({ to, subject, html, logLabel }) {
     await transporter.sendMail({
       from: process.env.SMTP_FROM || `"BagBazar" <${process.env.SMTP_USER || process.env.EMAIL_USER}>`,
       to,
+      ...(replyTo ? { replyTo } : {}),
       subject,
       html,
     });
@@ -186,4 +187,39 @@ export async function sendOrderInvoiceEmail(order) {
   });
 
   return sendMailSafe({ to, subject, html, logLabel: 'Order Invoice' });
+}
+
+export async function sendContactNotificationEmail({ name, email, subject, message }) {
+  const adminEmail =
+    process.env.ADMIN_EMAIL || process.env.SMTP_USER || process.env.EMAIL_USER;
+  if (!adminEmail) return { sent: false, reason: 'No admin email configured' };
+
+  const mailSubject = `New Contact Message: ${subject || 'General Inquiry'} | BagBazar`;
+  const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
+      <div style="background: #0F2A43; color: #fff; padding: 20px 24px;">
+        <h2 style="margin: 0; font-size: 20px;">Bag<span style="color: #F26B21;">Bazar</span> Contact Form</h2>
+        <p style="margin: 4px 0 0; font-size: 13px; color: #cbd5e1;">New message from website visitor</p>
+      </div>
+      <div style="padding: 24px; font-size: 14px; color: #1f2937;">
+        <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px; margin-bottom: 16px;">
+          <p style="margin: 0 0 6px;"><strong>Name:</strong> ${name}</p>
+          <p style="margin: 0 0 6px;"><strong>Email:</strong> ${email}</p>
+          <p style="margin: 0;"><strong>Subject:</strong> ${subject || 'N/A'}</p>
+        </div>
+        <p style="margin: 0 0 6px; font-weight: bold; color: #0F2A43;">Message:</p>
+        <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px; white-space: pre-line; line-height: 1.6;">
+          ${message}
+        </div>
+      </div>
+    </div>
+  `;
+
+  return sendMailSafe({
+    to: adminEmail,
+    replyTo: email,
+    subject: mailSubject,
+    html,
+    logLabel: 'Contact Form',
+  });
 }
