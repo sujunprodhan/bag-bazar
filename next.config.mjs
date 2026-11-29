@@ -1,5 +1,10 @@
 const nextConfig = {
   poweredByHeader: false,
+  experimental: {
+    serverActions: {
+      bodySizeLimit: '4mb',
+    },
+  },
   images: {
     unoptimized: true,
     dangerouslyAllowSVG: true,

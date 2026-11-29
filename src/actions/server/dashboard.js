@@ -1,5 +1,7 @@
 'use server';
 
+import fs from 'fs';
+import path from 'path';
 import { ObjectId } from 'mongodb';
 import { getAuthSession } from '@/lib/getAuthSession';
 import { collections, dbConnect } from '@/lib/dbConnect';
@@ -66,6 +68,42 @@ export async function getUserDashboardData() {
   }
 }
 
+function listPublicImages() {
+  try {
+    const publicDir = path.join(process.cwd(), 'public');
+    const imagesDir = path.join(publicDir, 'images');
+    const allowedExt = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif']);
+    const results = [];
+
+    const walk = (dir) => {
+      if (!fs.existsSync(dir)) return;
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          walk(full);
+        } else if (allowedExt.has(path.extname(entry.name).toLowerCase())) {
+          const rel = path.relative(publicDir, full).replace(/\\/g, '/');
+          results.push(`/${rel}`);
+        }
+      }
+    };
+
+    walk(imagesDir);
+    return results.sort();
+  } catch {
+    return [];
+  }
+}
+
+export async function getPublicProductImagesAction() {
+  try {
+    await requireAdmin();
+    return listPublicImages();
+  } catch {
+    return [];
+  }
+}
+
 export async function getAdminDashboardData() {
   try {
     await requireAdmin();
@@ -82,6 +120,8 @@ export async function getAdminDashboardData() {
         getPaymentSettingsAction(),
         dbConnect(collections.CONTACT).find().sort({ createdAt: -1 }).toArray(),
       ]);
+
+    const publicImages = listPublicImages();
 
     const totalRevenue = orders
       .filter((o) => o.status !== 'cancelled')
@@ -103,6 +143,7 @@ export async function getAdminDashboardData() {
       chatThreads: chatThreads || [],
       paymentSettings,
       contactMessages: JSON.parse(JSON.stringify(contactMessages)),
+      publicImages,
     };
   } catch (error) {
     console.error('Error loading admin dashboard:', error);
@@ -170,12 +211,26 @@ function normalizeProductFields(data) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '');
 
-  const images = Array.isArray(data.images)
+  const normalizeImagePath = (raw) => {
+    const u = raw.trim();
+    if (!u) return null;
+    if (u.startsWith('http://') || u.startsWith('https://') || u.startsWith('data:')) {
+      return u;
+    }
+    const stripped = u.replace(/^\/?public\//i, '');
+    return stripped.startsWith('/') ? stripped : `/${stripped}`;
+  };
+
+  const rawImages = Array.isArray(data.images)
     ? data.images.filter(Boolean)
     : (data.imagesText || data.image || '')
         .split(/[\n,]+/)
-        .map((u) => u.trim())
         .filter(Boolean);
+
+  const images = rawImages
+    .map(normalizeImagePath)
+    .filter(Boolean)
+    .slice(0, 4);
 
   const colors = Array.isArray(data.colors)
     ? data.colors.filter(Boolean)

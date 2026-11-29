@@ -307,6 +307,12 @@ function CheckoutContent() {
 
             <div className="flex flex-col sm:flex-row gap-3 pt-1 justify-center">
               <Link
+                href="/track-order"
+                className="px-6 py-3 rounded-xl bg-gray-900 hover:bg-gray-800 text-white font-semibold text-sm transition shadow-sm"
+              >
+                অর্ডার স্ট্যাটাস দেখুন
+              </Link>
+              <Link
                 href="/product"
                 className="px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm transition shadow-sm"
               >

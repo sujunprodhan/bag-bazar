@@ -33,6 +33,7 @@ import {
   deleteUserAction,
   updateContactStatusAction,
   deleteContactMessageAction,
+  getPublicProductImagesAction,
 } from '@/actions/server/dashboard';
 import {
   getAdminChatThreadsAction,
@@ -71,7 +72,8 @@ const emptyProductForm = {
   customCategory: '',
   price: '',
   oldPrice: '',
-  imagesText: '',
+  images: [],
+  imageInput: '',
   colors: 'Black, Navy',
   sizes: 'Standard',
   material: '',
@@ -129,6 +131,122 @@ export default function AdminDashboardClient({ user, initialData }) {
   const [editingProductId, setEditingProductId] = useState(null);
   const [savingProduct, setSavingProduct] = useState(false);
   const [productForm, setProductForm] = useState(emptyProductForm);
+  const [publicImages, setPublicImages] = useState(initialData?.publicImages || []);
+  const [isDraggingImg, setIsDraggingImg] = useState(false);
+
+  const selectedImages = Array.isArray(productForm.images) ? productForm.images.slice(0, 4) : [];
+
+  const compressImageFile = (file) =>
+    new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = reader.result;
+        if (typeof result !== 'string') {
+          resolve(null);
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 1000;
+          let { width, height } = img;
+          if (width > maxSide || height > maxSide) {
+            if (width >= height) {
+              height = Math.round((height * maxSide) / width);
+              width = maxSide;
+            } else {
+              width = Math.round((width * maxSide) / height);
+              height = maxSide;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve(result);
+            return;
+          }
+          ctx.drawImage(img, 0, 0, width, height);
+          const compressed = canvas.toDataURL('image/webp', 0.82);
+          resolve(compressed || result);
+        };
+        img.onerror = () => resolve(result);
+        img.src = result;
+      };
+      reader.onerror = () => resolve(null);
+      reader.readAsDataURL(file);
+    });
+
+  const handleComputerImageFiles = async (fileList) => {
+    const files = Array.from(fileList || []).filter((f) => f.type?.startsWith('image/'));
+    if (files.length === 0) return;
+
+    const current = Array.isArray(productForm.images) ? [...productForm.images] : [];
+    const remainingSlots = 4 - current.length;
+    if (remainingSlots <= 0) {
+      showNotice('You can add a maximum of 4 images per product.');
+      return;
+    }
+
+    const toProcess = files.slice(0, remainingSlots);
+    const encoded = (await Promise.all(toProcess.map(compressImageFile))).filter(Boolean);
+    if (encoded.length > 0) {
+      setProductForm((prev) => ({
+        ...prev,
+        images: [...(prev.images || []), ...encoded].slice(0, 4),
+      }));
+    }
+    if (files.length > remainingSlots) {
+      showNotice('Maximum 4 images allowed per product.');
+    }
+  };
+
+  const handleAddImagePath = () => {
+    const raw = (productForm.imageInput || '').trim();
+    if (!raw) return;
+    const items = raw
+      .split(/[\n,]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    setProductForm((prev) => {
+      const existing = Array.isArray(prev.images) ? [...prev.images] : [];
+      for (const item of items) {
+        if (existing.length >= 4) {
+          showNotice('Maximum 4 images allowed per product.');
+          break;
+        }
+        if (!existing.includes(item)) {
+          existing.push(item);
+        }
+      }
+      return { ...prev, images: existing.slice(0, 4), imageInput: '' };
+    });
+  };
+
+  const handleTogglePublicImage = (imgPath) => {
+    const current = Array.isArray(productForm.images) ? [...productForm.images] : [];
+
+    if (current.includes(imgPath)) {
+      setProductForm({
+        ...productForm,
+        images: current.filter((p) => p !== imgPath),
+      });
+      return;
+    }
+
+    if (current.length >= 4) {
+      showNotice('You can add a maximum of 4 images per product.');
+      return;
+    }
+
+    setProductForm({ ...productForm, images: [...current, imgPath] });
+  };
+
+  const handleRefreshPublicImages = async () => {
+    const imgs = await getPublicProductImagesAction();
+    setPublicImages(imgs || []);
+  };
 
   const availableCategories = Array.from(
     new Set([
@@ -263,7 +381,8 @@ export default function AdminDashboardClient({ user, initialData }) {
       customCategory: '',
       price: product.price ?? '',
       oldPrice: product.oldPrice ?? '',
-      imagesText: Array.isArray(product.images) ? product.images.join(', ') : '',
+      images: Array.isArray(product.images) ? product.images.slice(0, 4) : [],
+      imageInput: '',
       colors: Array.isArray(product.colors) ? product.colors.join(', ') : '',
       sizes: Array.isArray(product.sizes) ? product.sizes.join(', ') : '',
       material: product.material || '',
@@ -880,19 +999,158 @@ export default function AdminDashboardClient({ user, initialData }) {
                         />
                       </div>
 
-                      <div className="sm:col-span-2">
-                        <label className="block text-[11px] font-semibold text-gray-600 mb-1">
-                          Image URLs (comma or new line separated)
+                      <div className="sm:col-span-2 space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <label className="block text-[11px] font-semibold text-gray-600">
+                            Product Images (Computer Upload, Drop/Paste, or public/images/ — Max 4)
+                          </label>
+                          <span className="text-[11px] font-bold text-accent">
+                            {selectedImages.length} / 4 selected
+                          </span>
+                        </div>
+
+                        <label
+                          onDragOver={(e) => {
+                            e.preventDefault();
+                            setIsDraggingImg(true);
+                          }}
+                          onDragLeave={() => setIsDraggingImg(false)}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            setIsDraggingImg(false);
+                            handleComputerImageFiles(e.dataTransfer?.files);
+                          }}
+                          onPaste={(e) => {
+                            const items = e.clipboardData?.files;
+                            if (items && items.length > 0) {
+                              e.preventDefault();
+                              handleComputerImageFiles(items);
+                            }
+                          }}
+                          tabIndex={0}
+                          className={`flex flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed p-5 text-center transition cursor-pointer ${
+                            isDraggingImg
+                              ? 'border-orange-500 bg-orange-50'
+                              : 'border-gray-300 bg-white hover:border-orange-400 hover:bg-orange-50/30'
+                          }`}
+                        >
+                          <span className="text-sm font-bold text-primary">
+                            Click to select from computer, Drop, or Paste image (Max 4)
+                          </span>
+                          <span className="text-[11px] text-gray-500">
+                            কম্পিউটার থেকে ছবি সিলেক্ট করলে স্বয়ংক্রিয়ভাবে অপ্টিমাইজ হয়ে ডাটাবেজে সেভ হবে
+                          </span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            multiple
+                            onChange={(e) => {
+                              handleComputerImageFiles(e.target.files);
+                              e.target.value = '';
+                            }}
+                            className="hidden"
+                          />
                         </label>
-                        <textarea
-                          rows={2}
-                          placeholder="https://i.ibb.co/..., https://i.ibb.co/..."
-                          value={productForm.imagesText}
-                          onChange={(e) =>
-                            setProductForm({ ...productForm, imagesText: e.target.value })
-                          }
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-sm"
-                        />
+
+                        <div className="flex gap-2">
+                          <input
+                            type="text"
+                            placeholder="Or enter /images/bags/bag-1.png or image URL"
+                            value={productForm.imageInput || ''}
+                            onChange={(e) =>
+                              setProductForm({ ...productForm, imageInput: e.target.value })
+                            }
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                e.preventDefault();
+                                handleAddImagePath();
+                              }
+                            }}
+                            className="flex-1 px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-sm"
+                          />
+                          <button
+                            type="button"
+                            onClick={handleAddImagePath}
+                            className="px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:opacity-90 transition cursor-pointer shrink-0"
+                          >
+                            Add Path
+                          </button>
+                        </div>
+
+                        {selectedImages.length > 0 && (
+                          <div className="flex flex-wrap gap-2.5 pt-1">
+                            {selectedImages.map((img, i) => (
+                              <div
+                                key={`${i}-${img.slice(0, 30)}`}
+                                className="relative w-20 h-20 rounded-xl border border-gray-200 bg-white overflow-hidden shadow-xs"
+                              >
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={img}
+                                  alt={`Preview ${i + 1}`}
+                                  className="w-full h-full object-cover"
+                                />
+                                <span className="absolute bottom-0.5 left-0.5 px-1.5 py-0.5 rounded bg-black/60 text-white text-[9px] font-bold">
+                                  #{i + 1}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => handleTogglePublicImage(img)}
+                                  className="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center cursor-pointer"
+                                  aria-label="Remove image"
+                                >
+                                  ×
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        <div className="rounded-xl border border-gray-200 bg-white p-3 space-y-2">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[11px] font-bold text-primary">
+                              Pick from public/images/ ({publicImages.length})
+                            </span>
+                            <button
+                              type="button"
+                              onClick={handleRefreshPublicImages}
+                              className="text-[11px] font-semibold text-accent hover:underline cursor-pointer"
+                            >
+                              Refresh List
+                            </button>
+                          </div>
+                          {publicImages.length === 0 ? (
+                            <p className="text-[11px] text-muted">
+                              No images found in public/images/ yet.
+                            </p>
+                          ) : (
+                            <div className="flex flex-wrap gap-2 max-h-36 overflow-y-auto">
+                              {publicImages.map((imgPath) => {
+                                const selected = selectedImages.includes(imgPath);
+                                return (
+                                  <button
+                                    key={imgPath}
+                                    type="button"
+                                    onClick={() => handleTogglePublicImage(imgPath)}
+                                    className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border text-[11px] font-medium transition cursor-pointer ${
+                                      selected
+                                        ? 'border-orange-500 bg-orange-50 text-orange-700 font-semibold'
+                                        : 'border-gray-200 bg-gray-50 hover:border-orange-300 text-gray-700'
+                                    }`}
+                                  >
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    <img
+                                      src={imgPath}
+                                      alt={imgPath}
+                                      className="w-6 h-6 rounded object-cover shrink-0"
+                                    />
+                                    <span className="max-w-[140px] truncate">{imgPath}</span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
                       </div>
 
                       <div className="sm:col-span-2">

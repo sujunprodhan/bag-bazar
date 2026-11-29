@@ -71,3 +71,32 @@ export async function getOrdersAction() {
     return [];
   }
 }
+
+export async function trackOrdersAction(query) {
+  try {
+    const raw = String(query || '').trim();
+    if (!raw) return [];
+
+    const cleanOrderId = raw.replace(/^#/, '').trim();
+    const escapedOrderId = cleanOrderId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const digits = raw.replace(/\D/g, '');
+
+    const orFilters = [
+      { orderId: { $regex: new RegExp(`^${escapedOrderId}$`, 'i') } },
+    ];
+    if (digits.length >= 6) {
+      orFilters.push({ phone: { $regex: new RegExp(digits.slice(-10)) } });
+    }
+
+    const orders = await dbConnect(collections.ORDER)
+      .find({ $or: orFilters })
+      .sort({ createdAt: -1 })
+      .limit(20)
+      .toArray();
+
+    return JSON.parse(JSON.stringify(orders));
+  } catch (error) {
+    console.error('Error tracking order:', error);
+    return [];
+  }
+}

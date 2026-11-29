@@ -23,7 +23,7 @@ const Footer = () => {
   ];
 
   const customerService = [
-    { name: 'Track Order', href: '#' },
+    { name: 'Track Order', href: '/track-order' },
     { name: 'Shipping & Delivery', href: '#' },
     { name: 'Return & Exchange', href: '#' },
     { name: 'Terms & Conditions', href: '#' },

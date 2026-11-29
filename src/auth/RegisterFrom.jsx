@@ -1,9 +1,9 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
-import { signIn } from 'next-auth/react';
+import { signIn, useSession } from 'next-auth/react';
 import {
   FiUser,
   FiMail,
@@ -21,6 +21,7 @@ import { registerUserAction } from '@/actions/server/auth';
 
 const RegisterFrom = () => {
   const router = useRouter();
+  const { status } = useSession();
   const searchParams = useSearchParams();
   const emailParam = searchParams.get('email') || '';
   const rawCallback = searchParams.get('callbackUrl') || '/';
@@ -28,6 +29,12 @@ const RegisterFrom = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState('');
   const [googleLoading, setGoogleLoading] = useState(false);
+
+  useEffect(() => {
+    if (status === 'authenticated') {
+      router.replace(callbackUrl);
+    }
+  }, [status, callbackUrl, router]);
 
   const {
     register,
