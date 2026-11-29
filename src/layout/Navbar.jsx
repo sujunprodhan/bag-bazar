@@ -80,7 +80,7 @@ const Navbar = () => {
   return (
     <nav className="bg-white border-b border-light-section sticky top-0 z-50">
       <Container>
-        <div className="flex items-center justify-between h-20 gap-4">
+        <div className="flex items-center justify-between h-20 gap-2">
           <Link href="/" className="flex items-center gap-2.5 group shrink-0">
             <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-accent shadow-sm group-hover:scale-105 transition-transform duration-200">
               <FiShoppingBag className="text-xl" />
@@ -91,7 +91,7 @@ const Navbar = () => {
             </span>
           </Link>
 
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden lg:flex flex-1 items-center justify-center gap-0.5 whitespace-nowrap">
             {navLinks.map((link) =>
               link.name === 'Product' ? (
                 <div
@@ -139,26 +139,26 @@ const Navbar = () => {
             )}
           </div>
 
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-1.5 shrink-0">
             <form onSubmit={handleSearchSubmit} className="relative">
-              <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted text-base pointer-events-none" />
+              <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-muted text-sm pointer-events-none" />
               <input
                 type="text"
                 placeholder="Search bags..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-9 pr-4 py-2 text-sm bg-light-section text-body-text placeholder-muted rounded-full border border-transparent focus:border-accent focus:bg-white focus:outline-none transition-all w-44 lg:w-56 focus:w-64"
+                className="pl-8 pr-3 py-1.5 text-xs sm:text-sm bg-light-section text-body-text placeholder-muted rounded-full border border-transparent focus:border-accent focus:bg-white focus:outline-none transition-all w-32 xl:w-44 focus:w-52"
               />
             </form>
 
             <Link
               href="/favorites"
-              className="relative p-2.5 rounded-full text-primary hover:text-accent hover:bg-light-section transition-colors"
+              className="relative p-2 rounded-full text-primary hover:text-accent hover:bg-light-section transition-colors"
               aria-label="Favorites"
             >
-              <FiHeart className="text-xl" />
+              <FiHeart className="text-lg" />
               {favoritesCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 bg-rose-500 text-white text-[11px] font-bold rounded-full h-5 min-w-5 px-1 flex items-center justify-center shadow-xs">
+                <span className="absolute -top-0.5 -right-0.5 bg-rose-500 text-white text-[10px] font-bold rounded-full h-4 min-w-4 px-1 flex items-center justify-center shadow-xs">
                   {favoritesCount}
                 </span>
               )}
@@ -166,12 +166,12 @@ const Navbar = () => {
 
             <Link
               href="/cart"
-              className="relative p-2.5 rounded-full text-primary hover:text-accent hover:bg-light-section transition-colors"
+              className="relative p-2 rounded-full text-primary hover:text-accent hover:bg-light-section transition-colors"
               aria-label="Shopping Cart"
             >
-              <FiShoppingCart className="text-xl" />
+              <FiShoppingCart className="text-lg" />
               {cartCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 bg-accent text-white text-[11px] font-bold rounded-full h-5 min-w-5 px-1 flex items-center justify-center shadow-xs">
+                <span className="absolute -top-0.5 -right-0.5 bg-accent text-white text-[10px] font-bold rounded-full h-4 min-w-4 px-1 flex items-center justify-center shadow-xs">
                   {cartCount}
                 </span>
               )}
@@ -271,14 +271,14 @@ const Navbar = () => {
               <>
                 <Link
                   href="/login"
-                  className="text-primary hover:text-accent hover:bg-light-section px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
+                  className="text-primary hover:text-accent hover:bg-light-section px-2.5 py-1.5 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap"
                 >
                   Log in
                 </Link>
 
                 <Link
                   href="/register"
-                  className="bg-accent hover:opacity-90 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-xs hover:shadow transition-all"
+                  className="bg-accent hover:opacity-90 text-white px-3 py-1.5 rounded-lg text-sm font-semibold shadow-xs hover:shadow transition-all whitespace-nowrap"
                 >
                   Register
                 </Link>

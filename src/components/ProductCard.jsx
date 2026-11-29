@@ -77,12 +77,12 @@ const ProductCard = ({ product, index = 0 }) => {
 
         <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
           {discount && (
-            <span className="px-2.5 py-1 rounded-lg bg-orange-500 text-white text-[11px] font-bold shadow">
+            <span className="px-3 py-1 rounded-lg bg-orange-500 text-white text-xs font-bold shadow">
               -{discount}%
             </span>
           )}
           {product.isNewArrival && (
-            <span className="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold shadow">
+            <span className="px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shadow">
               NEW
             </span>
           )}
@@ -101,7 +101,7 @@ const ProductCard = ({ product, index = 0 }) => {
         </button>
 
         <span
-          className={`absolute bottom-3 left-3 z-10 px-2 py-0.5 rounded-full text-[10px] font-bold ${
+          className={`absolute bottom-3 left-3 z-10 px-2.5 py-0.5 rounded-full text-xs font-bold ${
             product.inStock
               ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
               : 'bg-rose-50 text-rose-700 border border-rose-200'
@@ -112,13 +112,13 @@ const ProductCard = ({ product, index = 0 }) => {
       </div>
 
       <div className="p-4 flex flex-col flex-1 gap-3">
-        <span className="text-[10px] font-bold text-orange-500 uppercase tracking-widest">
+        <span className="text-xs sm:text-sm font-bold text-orange-500 uppercase tracking-wider">
           {product.category?.replace(/-/g, ' ') || 'Bag'}
         </span>
 
         <Link
           href={`/product/${product._id}`}
-          className="font-bold text-sm text-gray-900 hover:text-orange-500 transition-colors line-clamp-2 leading-snug"
+          className="font-bold text-base sm:text-lg text-gray-900 hover:text-orange-500 transition-colors line-clamp-2 leading-snug"
           title={product.name}
         >
           {product.name}

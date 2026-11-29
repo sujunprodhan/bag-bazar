@@ -165,7 +165,7 @@ export default function ProductDetailsClient({ product, relatedProducts = [], in
             </p>
 
             {(product.material || product.sku) && (
-              <div className="flex flex-wrap gap-3 text-xs text-gray-500">
+              <div className="flex flex-wrap gap-3 text-xs sm:text-sm text-gray-500">
                 {product.material && (
                   <span className="px-3 py-1 rounded-lg bg-gray-100">
                     Material: <strong className="text-gray-800">{product.material}</strong>
