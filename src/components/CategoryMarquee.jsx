@@ -85,9 +85,6 @@ const CategoryMarquee = ({ products = [] }) => {
       if (p.category) {
         addToMap(p.category, p);
       }
-      if (p.isNewArrival && p.category !== 'new-arrival') {
-        addToMap('new-arrival', p);
-      }
     });
 
     const list = Object.values(map);

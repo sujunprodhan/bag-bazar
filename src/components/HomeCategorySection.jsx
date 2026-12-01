@@ -39,7 +39,7 @@ const HomeCategorySection = ({ products = [] }) => {
           </div>
 
           <Link
-            href="/product?category=new-arrival"
+            href="/product"
             className="inline-flex items-center gap-1.5 text-orange-500 font-semibold text-sm hover:gap-2.5 transition-all"
           >
             View All Products <FiArrowRight />
