@@ -72,7 +72,7 @@ export default function ProductDetailsClient({ product, relatedProducts = [], in
                   src={images[activeImg]}
                   alt={product.name}
                   referrerPolicy="no-referrer"
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className="absolute inset-0 w-full h-full object-contain p-3"
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-gray-300 flex-col gap-2">
@@ -81,16 +81,18 @@ export default function ProductDetailsClient({ product, relatedProducts = [], in
                 </div>
               )}
 
-              {discount && (
-                <span className="absolute top-4 left-4 px-3 py-1 rounded-lg bg-orange-500 text-white text-xs font-bold shadow">
-                  -{discount}%
-                </span>
-              )}
-              {product.isNewArrival && (
-                <span className="absolute top-4 left-14 px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shadow">
-                  NEW
-                </span>
-              )}
+              <div className="absolute top-4 left-4 flex items-center gap-1.5 z-10">
+                {discount && (
+                  <span className="px-3 py-1 rounded-lg bg-orange-500 text-white text-xs font-bold shadow">
+                    -{discount}%
+                  </span>
+                )}
+                {product.isNewArrival && (
+                  <span className="px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shadow">
+                    NEW
+                  </span>
+                )}
+              </div>
             </div>
 
             {images.length > 1 && (
@@ -99,7 +101,7 @@ export default function ProductDetailsClient({ product, relatedProducts = [], in
                   <button
                     key={i}
                     onClick={() => setActiveImg(i)}
-                    className={`w-16 h-16 rounded-xl overflow-hidden border-2 shrink-0 transition-all ${
+                    className={`w-16 h-16 rounded-xl overflow-hidden border-2 bg-white shrink-0 transition-all ${
                       activeImg === i ? 'border-orange-500 shadow' : 'border-gray-200 hover:border-orange-300'
                     }`}
                   >
@@ -107,7 +109,7 @@ export default function ProductDetailsClient({ product, relatedProducts = [], in
                       src={img}
                       alt={`view ${i + 1}`}
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain p-1"
                     />
                   </button>
                 ))}
