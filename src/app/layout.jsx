@@ -126,7 +126,7 @@ export default function RootLayout({ children }) {
             <Suspense fallback={null}>
               <RouteProgressBar />
             </Suspense>
-            <header>
+            <header className="sticky top-0 z-50">
               <Navbar />
             </header>
             <main className="flex-1 min-h-[calc(100vh-318px)]">{children}</main>

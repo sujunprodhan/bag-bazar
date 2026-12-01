@@ -2,7 +2,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { FiSearch, FiGrid, FiList, FiTag, FiChevronRight, FiX, FiArrowRight } from 'react-icons/fi';
+import { FiSearch, FiGrid, FiList, FiTag, FiChevronRight, FiX, FiArrowRight, FiTruck, FiShield, FiRefreshCw, FiHeadphones } from 'react-icons/fi';
 import ProductCard from './ProductCard';
 
 const categoryMeta = {
@@ -215,7 +215,7 @@ const ProductFilterClient = ({ initialProducts = [] }) => {
 
       <div className="max-w-[2520px] mx-auto xl:px-20 md:px-10 sm:px-2 px-4 py-10">
 
-        <div className="flex gap-6">
+        <div className="flex items-start gap-6">
 
           {sidebarOpen && (
             <div
@@ -226,10 +226,10 @@ const ProductFilterClient = ({ initialProducts = [] }) => {
 
           <aside
             className={`
-              fixed top-0 left-0 h-full w-72 bg-white z-40 shadow-2xl overflow-y-auto
+              fixed top-0 left-0 h-full w-72 bg-white z-40 shadow-2xl overflow-y-auto scrollbar-hide
               transform transition-transform duration-300 ease-in-out
-              lg:static lg:translate-x-0 lg:z-auto lg:shadow-none lg:w-60 lg:shrink-0
-              lg:h-auto lg:max-h-fit lg:rounded-2xl lg:border lg:border-gray-100 lg:overflow-visible
+              lg:sticky lg:top-24 lg:self-start lg:translate-x-0 lg:z-20 lg:shadow-xs lg:w-60 lg:shrink-0
+              lg:h-auto lg:max-h-[calc(100vh-7rem)] lg:rounded-2xl lg:border lg:border-gray-100 lg:overflow-y-auto scrollbar-hide
               ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
             `}
           >
@@ -287,7 +287,7 @@ const ProductFilterClient = ({ initialProducts = [] }) => {
 
           <div className="flex-1 min-w-0">
 
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-5">
+            <div className="sticky top-20 z-10 bg-gray-50/95 backdrop-blur-sm py-3 -mt-3 mb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
 
               <div className="flex items-center gap-2 w-full sm:w-auto">
                 <button
@@ -384,6 +384,78 @@ const ProductFilterClient = ({ initialProducts = [] }) => {
             )}
           </div>
         </div>
+
+        <section className="mt-14 bg-white rounded-3xl border border-gray-100 p-6 sm:p-10 shadow-xs space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-gray-100 pb-6">
+            <div>
+              <p className="text-orange-500 text-xs font-bold tracking-widest uppercase mb-1">
+                গ্রাহক সেবা ও নিশ্চয়তা
+              </p>
+              <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-primary">
+                সহজ অর্ডার ও দ্রুত ডেলিভারি সুবিধা
+              </h2>
+              <p className="text-gray-500 text-sm sm:text-base mt-1">
+                লগইন ছাড়াই পছন্দের ব্যাগ অর্ডার করুন—সারা বাংলাদেশে ক্যাশ অন ডেলিভারিসহ।
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5 shrink-0">
+              <Link
+                href="/track-order"
+                className="px-4 py-2.5 rounded-xl bg-primary text-white text-xs sm:text-sm font-bold hover:opacity-90 transition"
+              >
+                অর্ডার ট্র্যাক করুন
+              </Link>
+              <Link
+                href="/contact"
+                className="px-4 py-2.5 rounded-xl border border-gray-200 text-gray-700 hover:border-orange-400 hover:text-orange-500 text-xs sm:text-sm font-semibold transition"
+              >
+                যোগাযোগ করুন
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="p-5 rounded-2xl bg-gray-50 border border-gray-100 space-y-2">
+              <div className="w-11 h-11 rounded-xl bg-white text-orange-500 flex items-center justify-center text-xl shadow-xs">
+                <FiTruck />
+              </div>
+              <h3 className="font-heading font-bold text-base text-primary">সারা দেশে হোম ডেলিভারি</h3>
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                ঢাকার ভিতরে ২৪–৪৮ ঘণ্টায় (৳৬০) এবং ঢাকার বাহিরে ২–৪ কর্মদিবসে (৳১২০) দ্রুত ডেলিভারি।
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-gray-50 border border-gray-100 space-y-2">
+              <div className="w-11 h-11 rounded-xl bg-white text-orange-500 flex items-center justify-center text-xl shadow-xs">
+                <FiShield />
+              </div>
+              <h3 className="font-heading font-bold text-base text-primary">১০০% অরিজিনাল মান</h3>
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                প্রতিটি ব্যাগের ফ্যাব্রিক, সেলাই ও জিপার ভালোভাবে যাচাই করে কাস্টমারের কাছে পাঠানো হয়।
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-gray-50 border border-gray-100 space-y-2">
+              <div className="w-11 h-11 rounded-xl bg-white text-orange-500 flex items-center justify-center text-xl shadow-xs">
+                <FiRefreshCw />
+              </div>
+              <h3 className="font-heading font-bold text-base text-primary">৭ দিনের সহজ এক্সচেঞ্জ</h3>
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                সাইজ বা কোয়ালিটিতে কোনো সমস্যা থাকলে ৭ দিনের মধ্যে ঝামেলাহীন এক্সচেঞ্জ সুবিধা।
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-gray-50 border border-gray-100 space-y-2">
+              <div className="w-11 h-11 rounded-xl bg-white text-orange-500 flex items-center justify-center text-xl shadow-xs">
+                <FiHeadphones />
+              </div>
+              <h3 className="font-heading font-bold text-base text-primary">নিরাপদ পেমেন্ট ও সাপোর্ট</h3>
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                ক্যাশ অন ডেলিভারি, বিকাশ, নগদ, রকেট ও উপায়ে পেমেন্ট এবং লাইভ চ্যাট সাপোর্ট।
+              </p>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );

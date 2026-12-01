@@ -216,15 +216,12 @@ export default function ProductDetailsClient({ product, relatedProducts = [], in
 
             {Array.isArray(product.sizes) && product.sizes.length > 0 && (
               <div className="space-y-2">
-                <p className="text-sm font-semibold text-gray-700">
-                  Size:{' '}
-                  <span className="font-normal text-gray-500">
-                    {String(selectedSize || '').replace(/^size:\s*/i, '')}
-                  </span>
-                </p>
+                <p className="text-sm font-semibold text-gray-700">Size:</p>
                 <div className="flex flex-wrap gap-2">
                   {product.sizes.map((s, i) => {
-                    const cleanSize = String(s || '').replace(/^size:\s*/i, '');
+                    const cleanSize = String(s || '')
+                      .replace(/^size:\s*/i, '')
+                      .replace(/``|''/g, '"');
                     return (
                       <button
                         key={i}

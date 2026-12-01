@@ -174,33 +174,35 @@ const ProductCard = ({ product, index = 0 }) => {
 
           {Array.isArray(product.sizes) && product.sizes[0] && (
             <span className="px-2 py-0.5 rounded-md bg-gray-100 text-gray-600 text-[11px] font-semibold">
-              {String(product.sizes[0]).replace(/^size:\s*/i, '')}
+              {String(product.sizes[0])
+                .replace(/^size:\s*/i, '')
+                .replace(/``|''/g, '"')}
             </span>
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-1.5">
           <Link
             href={`/product/${product._id}`}
-            className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-gray-200 text-gray-700 hover:border-orange-400 hover:text-orange-500 text-xs font-semibold transition-all"
+            className="flex items-center justify-center gap-1 py-2 px-2 rounded-xl border border-gray-200 text-gray-700 hover:border-orange-400 hover:text-orange-500 text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap"
           >
-            <FiEye className="text-sm" />
-            Details
+            <FiEye className="text-sm shrink-0" />
+            <span>Details</span>
           </Link>
           <button
             type="button"
             onClick={handleAddToCart}
             disabled={!product.inStock || adding}
-            className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+            className="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-[11px] sm:text-xs font-semibold shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
           >
             {adding ? (
               <>
-                <FiLoader className="text-sm animate-spin" />
+                <FiLoader className="text-sm animate-spin shrink-0" />
                 <span>Adding...</span>
               </>
             ) : (
               <>
-                <FiShoppingCart className="text-sm" />
+                <FiShoppingCart className="text-sm shrink-0" />
                 <span>{product.inStock ? 'Add to Cart' : 'Sold Out'}</span>
               </>
             )}

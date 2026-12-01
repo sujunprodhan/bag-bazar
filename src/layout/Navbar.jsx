@@ -65,7 +65,7 @@ const Navbar = () => {
   const navLinks = [
     { name: 'Home', href: '/' },
     { name: 'Product', href: '/product' },
-    { name: 'Track Order', href: '/track-order' },
+    { name: 'Your Order', href: '/track-order' },
     { name: 'About', href: '/about' },
     { name: 'Contact', href: '/contact' },
   ];
