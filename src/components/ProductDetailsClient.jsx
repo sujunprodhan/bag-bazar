@@ -10,9 +10,13 @@ import { useShop } from '@/context/ShopContext';
 const colorHexMap = {
   black: '#111827', grey: '#9CA3AF', gray: '#9CA3AF', orange: '#F97316',
   pink: '#EC4899', navy: '#1E3A8A', blue: '#3B82F6', red: '#EF4444',
+  maroon: '#800000', merun: '#800000', burgundy: '#800020', wine: '#722F37',
   olive: '#556B2F', 'army green': '#4B5320', charcoal: '#374151',
   'sky blue': '#38BDF8', yellow: '#EAB308', green: '#22C55E',
-  purple: '#A855F7', beige: '#F5F5DC', brown: '#8B4513', white: '#FFFFFF',
+  purple: '#A855F7', beige: '#F5F5DC', brown: '#8B4513', chocolate: '#7B3F00',
+  coffee: '#6F4E37', khaki: '#C3B091', teal: '#008080', mint: '#98FF98',
+  peach: '#FFDAB9', magenta: '#FF00FF', lavender: '#E6E6FA', ash: '#B2BEB5',
+  white: '#FFFFFF', 'off white': '#FAF9F6', offwhite: '#FAF9F6',
   tan: '#D2B48C', gold: '#D4AF37', silver: '#C0C0C0', cream: '#FFFDD0',
 };
 
@@ -213,22 +217,28 @@ export default function ProductDetailsClient({ product, relatedProducts = [], in
             {Array.isArray(product.sizes) && product.sizes.length > 0 && (
               <div className="space-y-2">
                 <p className="text-sm font-semibold text-gray-700">
-                  Size: <span className="font-normal text-gray-500">{selectedSize}</span>
+                  Size:{' '}
+                  <span className="font-normal text-gray-500">
+                    {String(selectedSize || '').replace(/^size:\s*/i, '')}
+                  </span>
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {product.sizes.map((s, i) => (
-                    <button
-                      key={i}
-                      onClick={() => setSelectedSize(s)}
-                      className={`px-4 py-1.5 rounded-xl text-sm font-semibold border-2 transition-all ${
-                        selectedSize === s
-                          ? 'bg-gray-900 text-white border-gray-900'
-                          : 'bg-white text-gray-700 border-gray-200 hover:border-orange-400 hover:text-orange-500'
-                      }`}
-                    >
-                      {s}
-                    </button>
-                  ))}
+                  {product.sizes.map((s, i) => {
+                    const cleanSize = String(s || '').replace(/^size:\s*/i, '');
+                    return (
+                      <button
+                        key={i}
+                        onClick={() => setSelectedSize(s)}
+                        className={`px-4 py-1.5 rounded-xl text-sm font-semibold border-2 transition-all ${
+                          selectedSize === s
+                            ? 'bg-gray-900 text-white border-gray-900'
+                            : 'bg-white text-gray-700 border-gray-200 hover:border-orange-400 hover:text-orange-500'
+                        }`}
+                      >
+                        {cleanSize}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             )}

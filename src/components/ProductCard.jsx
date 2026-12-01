@@ -14,6 +14,10 @@ const colorHexMap = {
   navy: '#1E3A8A',
   blue: '#3B82F6',
   red: '#EF4444',
+  maroon: '#800000',
+  merun: '#800000',
+  burgundy: '#800020',
+  wine: '#722F37',
   olive: '#556B2F',
   'army green': '#4B5320',
   charcoal: '#374151',
@@ -23,7 +27,18 @@ const colorHexMap = {
   purple: '#A855F7',
   beige: '#F5F5DC',
   brown: '#8B4513',
+  chocolate: '#7B3F00',
+  coffee: '#6F4E37',
+  khaki: '#C3B091',
+  teal: '#008080',
+  mint: '#98FF98',
+  peach: '#FFDAB9',
+  magenta: '#FF00FF',
+  lavender: '#E6E6FA',
+  ash: '#B2BEB5',
   white: '#FFFFFF',
+  'off white': '#FAF9F6',
+  offwhite: '#FAF9F6',
   tan: '#D2B48C',
   gold: '#D4AF37',
   silver: '#C0C0C0',
@@ -159,7 +174,7 @@ const ProductCard = ({ product, index = 0 }) => {
 
           {Array.isArray(product.sizes) && product.sizes[0] && (
             <span className="px-2 py-0.5 rounded-md bg-gray-100 text-gray-600 text-[11px] font-semibold">
-              {product.sizes[0]}
+              {String(product.sizes[0]).replace(/^size:\s*/i, '')}
             </span>
           )}
         </div>
