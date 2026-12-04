@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   FiTruck,
   FiShield,
@@ -203,10 +204,11 @@ export default async function HomeExtras() {
                 <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-3 min-w-0">
                     {review.avatar ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
+                      <Image
                         src={review.avatar}
                         alt={review.name}
+                        width={40}
+                        height={40}
                         referrerPolicy="no-referrer"
                         className="w-10 h-10 rounded-full object-cover border border-gray-200 shrink-0"
                       />

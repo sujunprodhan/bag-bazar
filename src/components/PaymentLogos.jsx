@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { getPaymentSettingsAction } from '@/actions/server/settings';
 
 const LOGO_CONFIG = {
@@ -78,10 +79,11 @@ export function PaymentMethodLogo({ id, logoUrl, size = 'sm' }) {
       <span
         className={`inline-flex items-center gap-1.5 bg-white rounded-md border border-gray-200 shadow-xs ${imgSizeClass}`}
       >
-        <img
+        <Image
           src={resolvedLogo}
           alt={cfg.name}
-          referrerPolicy="no-referrer"
+          width={44}
+          height={28}
           className="h-full w-auto max-w-[44px] object-contain rounded-xs"
         />
         <span className="text-[11px] font-bold text-gray-800">{cfg.name}</span>

@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { FiShoppingCart, FiTrash2, FiMinus, FiPlus, FiArrowRight, FiArrowLeft } from 'react-icons/fi';
 import { useShop } from '@/context/ShopContext';
 import Container from '@/layout/Container';
@@ -64,11 +65,12 @@ export default function CartPage() {
                     className="w-24 h-24 rounded-xl bg-gray-50 overflow-hidden shrink-0 border border-gray-100 relative"
                   >
                     {item.image ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
+                      <Image
                         src={item.image}
                         alt={item.name}
-                        className="w-full h-full object-cover"
+                        fill
+                        sizes="96px"
+                        className="object-cover"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-gray-300">

@@ -2,28 +2,43 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { FiSearch, FiGrid, FiList, FiTag, FiChevronRight, FiX, FiArrowRight, FiTruck, FiShield, FiRefreshCw, FiHeadphones } from 'react-icons/fi';
+import {
+  FiSearch,
+  FiGrid,
+  FiList,
+  FiTag,
+  FiChevronRight,
+  FiX,
+  FiArrowRight,
+  FiTruck,
+  FiShield,
+  FiRefreshCw,
+  FiHeadphones,
+} from 'react-icons/fi';
 import ProductCard from './ProductCard';
+import Image from 'next/image';
 
 const categoryMeta = {
-  'all': { label: 'All Products', emoji: '🛍️' },
+  all: { label: 'All Products', emoji: '🛍️' },
   'new-arrival': { label: 'New Arrival', emoji: '✨' },
-  'handbag': { label: 'Handbag', emoji: '👜' },
+  handbag: { label: 'Handbag', emoji: '👜' },
   'ladies-bag': { label: 'Ladies Bag', emoji: '👛' },
   'tote-bag': { label: 'Tote Bag', emoji: '🎒' },
-  'backpack': { label: 'Backpack', emoji: '🎒' },
+  backpack: { label: 'Backpack', emoji: '🎒' },
   'travel-bag': { label: 'Travel Bag', emoji: '🧳' },
   'trolley-luggage': { label: 'Trolley Luggage', emoji: '🧳' },
   'school-bag': { label: 'School Bag', emoji: '📚' },
   'gym-duffel-bag': { label: 'Gym Duffel Bag', emoji: '🏋️' },
   'baby-bag': { label: 'Baby Bag', emoji: '👶' },
-  'umbrella': { label: 'Umbrella', emoji: '☂️' },
-  'raincoat': { label: 'Raincoat', emoji: '🧥' },
+  umbrella: { label: 'Umbrella', emoji: '☂️' },
+  raincoat: { label: 'Raincoat', emoji: '🧥' },
 };
 
 const getCategoryLabel = (slug) => {
   if (!slug) return 'Other';
-  return categoryMeta[slug]?.label || slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  return (
+    categoryMeta[slug]?.label || slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
 };
 
 const getCategoryEmoji = (slug) => {
@@ -84,8 +99,7 @@ const ProductFilterClient = ({ initialProducts = [] }) => {
   const filteredProducts = useMemo(() => {
     return initialProducts
       .filter((product) => {
-        const matchesCategory =
-          selectedCategory === 'all' || product.category === selectedCategory;
+        const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory;
 
         const matchesSearch =
           !searchQuery.trim() ||
@@ -110,13 +124,14 @@ const ProductFilterClient = ({ initialProducts = [] }) => {
     <div className="bg-gray-50 min-h-screen">
       <section className="relative overflow-hidden bg-primary text-white py-20 sm:py-28 lg:py-32 min-h-[420px] sm:min-h-[500px] lg:min-h-[540px] flex items-center">
         {heroProducts.map((hp, idx) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             key={hp._id}
             src={hp.images[0]}
             alt=""
+            fill
+            sizes="100vw"
             aria-hidden="true"
-            className={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-in-out pointer-events-none ${
+            className={`object-cover transition-all duration-1000 ease-in-out pointer-events-none ${
               idx === heroIndex % heroProducts.length
                 ? 'opacity-65 scale-105'
                 : 'opacity-0 scale-100'
@@ -141,8 +156,8 @@ const ProductFilterClient = ({ initialProducts = [] }) => {
                 {selectedCategory === 'all' ? 'Explore All Bags' : activeCategoryLabel}
               </h1>
               <p className="text-white/80 text-base sm:text-lg max-w-xl">
-                Showing {filteredProducts.length} of {initialProducts.length} premium products crafted
-                for daily commute, travel, and lifestyle.
+                Showing {filteredProducts.length} of {initialProducts.length} premium products
+                crafted for daily commute, travel, and lifestyle.
               </p>
 
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
@@ -166,9 +181,10 @@ const ProductFilterClient = ({ initialProducts = [] }) => {
                   className="animate-card-in w-full max-w-lg bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 flex items-center gap-5 hover:bg-white/15 transition-all group shadow-2xl"
                 >
                   <div className="w-32 h-32 sm:w-44 sm:h-44 rounded-xl bg-white overflow-hidden shrink-0 relative">
-                    <img
+                    <Image
                       src={activeHeroProduct.images[0]}
                       alt={activeHeroProduct.name}
+                      fill
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
                   </div>
@@ -184,7 +200,8 @@ const ProductFilterClient = ({ initialProducts = [] }) => {
                         ৳{activeHeroProduct.price?.toLocaleString()}
                       </span>
                       <span className="inline-flex items-center gap-1 text-xs font-semibold text-white/80 group-hover:text-white">
-                        View <FiArrowRight className="group-hover:translate-x-0.5 transition-transform" />
+                        View{' '}
+                        <FiArrowRight className="group-hover:translate-x-0.5 transition-transform" />
                       </span>
                     </div>
                   </div>
@@ -214,9 +231,7 @@ const ProductFilterClient = ({ initialProducts = [] }) => {
       </section>
 
       <div className="max-w-[2520px] mx-auto xl:px-20 md:px-10 sm:px-2 px-4 py-10">
-
         <div className="flex items-start gap-6">
-
           {sidebarOpen && (
             <div
               className="fixed inset-0 bg-black/40 z-30 lg:hidden"
@@ -262,10 +277,7 @@ const ProductFilterClient = ({ initialProducts = [] }) => {
                           : 'text-gray-600 hover:bg-orange-50 hover:text-orange-600'
                       }`}
                     >
-                      <div className="flex items-center gap-2.5">
-                        <span className="text-base">{cat.emoji}</span>
-                        <span className="text-left leading-tight">{cat.label}</span>
-                      </div>
+                      <span className="text-left leading-tight">{cat.label}</span>
                       <div className="flex items-center gap-1 shrink-0">
                         <span
                           className={`text-[11px] font-bold px-1.5 py-0.5 rounded-md ${
@@ -286,9 +298,7 @@ const ProductFilterClient = ({ initialProducts = [] }) => {
           </aside>
 
           <div className="flex-1 min-w-0">
-
             <div className="sticky top-20 z-10 bg-gray-50/95 backdrop-blur-sm py-3 -mt-3 mb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-
               <div className="flex items-center gap-2 w-full sm:w-auto">
                 <button
                   onClick={() => setSidebarOpen(true)}
@@ -342,7 +352,7 @@ const ProductFilterClient = ({ initialProducts = [] }) => {
             {selectedCategory !== 'all' && (
               <div className="flex items-center gap-2 mb-4">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-orange-600 text-xs font-semibold">
-                  {getCategoryEmoji(selectedCategory)} {activeCategoryLabel}
+                  {activeCategoryLabel}
                   <button
                     onClick={() => setSelectedCategory('all')}
                     className="ml-1 hover:text-orange-800 transition"
@@ -363,7 +373,10 @@ const ProductFilterClient = ({ initialProducts = [] }) => {
                   Try a different category or search keyword.
                 </p>
                 <button
-                  onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }}
+                  onClick={() => {
+                    setSelectedCategory('all');
+                    setSearchQuery('');
+                  }}
                   className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition shadow"
                 >
                   Reset Filters
@@ -372,13 +385,21 @@ const ProductFilterClient = ({ initialProducts = [] }) => {
             ) : viewMode === 'grid' ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {filteredProducts.map((product, idx) => (
-                  <ProductCard key={`${selectedCategory}-${product._id}`} product={product} index={idx} />
+                  <ProductCard
+                    key={`${selectedCategory}-${product._id}`}
+                    product={product}
+                    index={idx}
+                  />
                 ))}
               </div>
             ) : (
               <div className="flex flex-col gap-4">
                 {filteredProducts.map((product, idx) => (
-                  <ProductCard key={`${selectedCategory}-${product._id}`} product={product} index={idx} />
+                  <ProductCard
+                    key={`${selectedCategory}-${product._id}`}
+                    product={product}
+                    index={idx}
+                  />
                 ))}
               </div>
             )}
@@ -419,7 +440,9 @@ const ProductFilterClient = ({ initialProducts = [] }) => {
               <div className="w-11 h-11 rounded-xl bg-white text-orange-500 flex items-center justify-center text-xl shadow-xs">
                 <FiTruck />
               </div>
-              <h3 className="font-heading font-bold text-base text-primary">সারা দেশে হোম ডেলিভারি</h3>
+              <h3 className="font-heading font-bold text-base text-primary">
+                সারা দেশে হোম ডেলিভারি
+              </h3>
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                 ঢাকার ভিতরে ২৪–৪৮ ঘণ্টায় (৳৬০) এবং ঢাকার বাহিরে ২–৪ কর্মদিবসে (৳১২০) দ্রুত ডেলিভারি।
               </p>
@@ -431,7 +454,8 @@ const ProductFilterClient = ({ initialProducts = [] }) => {
               </div>
               <h3 className="font-heading font-bold text-base text-primary">১০০% অরিজিনাল মান</h3>
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                প্রতিটি ব্যাগের ফ্যাব্রিক, সেলাই ও জিপার ভালোভাবে যাচাই করে কাস্টমারের কাছে পাঠানো হয়।
+                প্রতিটি ব্যাগের ফ্যাব্রিক, সেলাই ও জিপার ভালোভাবে যাচাই করে কাস্টমারের কাছে পাঠানো
+                হয়।
               </p>
             </div>
 
@@ -439,7 +463,9 @@ const ProductFilterClient = ({ initialProducts = [] }) => {
               <div className="w-11 h-11 rounded-xl bg-white text-orange-500 flex items-center justify-center text-xl shadow-xs">
                 <FiRefreshCw />
               </div>
-              <h3 className="font-heading font-bold text-base text-primary">৭ দিনের সহজ এক্সচেঞ্জ</h3>
+              <h3 className="font-heading font-bold text-base text-primary">
+                ৭ দিনের সহজ এক্সচেঞ্জ
+              </h3>
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                 সাইজ বা কোয়ালিটিতে কোনো সমস্যা থাকলে ৭ দিনের মধ্যে ঝামেলাহীন এক্সচেঞ্জ সুবিধা।
               </p>
@@ -449,7 +475,9 @@ const ProductFilterClient = ({ initialProducts = [] }) => {
               <div className="w-11 h-11 rounded-xl bg-white text-orange-500 flex items-center justify-center text-xl shadow-xs">
                 <FiHeadphones />
               </div>
-              <h3 className="font-heading font-bold text-base text-primary">নিরাপদ পেমেন্ট ও সাপোর্ট</h3>
+              <h3 className="font-heading font-bold text-base text-primary">
+                নিরাপদ পেমেন্ট ও সাপোর্ট
+              </h3>
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                 ক্যাশ অন ডেলিভারি, বিকাশ, নগদ, রকেট ও উপায়ে পেমেন্ট এবং লাইভ চ্যাট সাপোর্ট।
               </p>

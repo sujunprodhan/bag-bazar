@@ -1,6 +1,7 @@
 'use client';
 import React, { useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import Container from '@/layout/Container';
 import {
   FiShoppingBag, FiPackage, FiGrid, FiBook,
@@ -34,14 +35,14 @@ const CategoryCard = ({ cat }) => {
       href={`/product?category=${encodeURIComponent(cat.slug)}`}
       className="bg-white rounded-2xl border border-gray-100 hover:border-orange-300 hover:shadow-md p-4 sm:p-5 flex flex-col items-center justify-between transition-all duration-200 group"
     >
-      <div className="w-full aspect-square flex items-center justify-center overflow-hidden mb-3">
+      <div className="relative w-full aspect-square flex items-center justify-center overflow-hidden mb-3">
         {cat.image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={cat.image}
             alt={cat.label}
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+            fill
+            sizes="(max-width: 768px) 45vw, 22vw"
+            className="object-contain group-hover:scale-105 transition-transform duration-300"
           />
         ) : (
           <div

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { FiLoader, FiPackage, FiSearch, FiCheckCircle, FiClock, FiTruck, FiXCircle } from 'react-icons/fi';
 import Container from '@/layout/Container';
 import InvoiceActions from '@/components/InvoiceActions';
@@ -192,10 +193,11 @@ export default function TrackOrderPage() {
                             <div className="flex items-center justify-between gap-3 text-xs sm:text-sm">
                               <div className="flex items-center gap-2.5 min-w-0">
                                 {imgSrc ? (
-                                  // eslint-disable-next-line @next/next/no-img-element
-                                  <img
+                                  <Image
                                     src={imgSrc}
                                     alt={item.name}
+                                    width={44}
+                                    height={44}
                                     referrerPolicy="no-referrer"
                                     className="w-11 h-11 rounded-lg object-cover border border-gray-200 shrink-0"
                                   />

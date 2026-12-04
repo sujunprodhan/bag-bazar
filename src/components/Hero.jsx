@@ -87,13 +87,14 @@ const Hero = () => {
   return (
     <section className="relative overflow-hidden bg-light-section border-b border-light-section py-10 lg:py-16">
       {slides.map((slide, idx) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <Image
           key={slide.id}
           src={slide.bgImage}
           alt=""
+          fill
+          sizes="100vw"
           aria-hidden="true"
-          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 pointer-events-none ${
+          className={`object-cover object-center transition-opacity duration-700 pointer-events-none ${
             idx === current ? 'opacity-60' : 'opacity-0'
           }`}
         />

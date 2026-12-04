@@ -1,5 +1,6 @@
 'use client';
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { signOut } from 'next-auth/react';
 import InvoiceActions from '@/components/InvoiceActions';
 import {
@@ -145,7 +146,7 @@ export default function AdminDashboardClient({ user, initialData }) {
           resolve(null);
           return;
         }
-        const img = new Image();
+        const img = new window.Image();
         img.onload = () => {
           const maxSide = 1000;
           let { width, height } = img;
@@ -784,9 +785,11 @@ export default function AdminDashboardClient({ user, initialData }) {
                                   className="flex items-center gap-2.5 bg-white rounded-lg p-2 border border-gray-100 text-xs"
                                 >
                                   {imgSrc ? (
-                                    <img
+                                    <Image
                                       src={imgSrc}
                                       alt={item.name}
+                                      width={40}
+                                      height={40}
                                       referrerPolicy="no-referrer"
                                       className="w-10 h-10 rounded-md object-cover border border-gray-200 shrink-0"
                                     />
@@ -1084,10 +1087,11 @@ export default function AdminDashboardClient({ user, initialData }) {
                                 key={`${i}-${img.slice(0, 30)}`}
                                 className="relative w-20 h-20 rounded-xl border border-gray-200 bg-white overflow-hidden shadow-xs"
                               >
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
+                                <Image
                                   src={img}
                                   alt={`Preview ${i + 1}`}
+                                  width={96}
+                                  height={96}
                                   className="w-full h-full object-cover"
                                 />
                                 <span className="absolute bottom-0.5 left-0.5 px-1.5 py-0.5 rounded bg-black/60 text-white text-[9px] font-bold">
@@ -1138,10 +1142,11 @@ export default function AdminDashboardClient({ user, initialData }) {
                                         : 'border-gray-200 bg-gray-50 hover:border-orange-300 text-gray-700'
                                     }`}
                                   >
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img
+                                    <Image
                                       src={imgPath}
                                       alt={imgPath}
+                                      width={24}
+                                      height={24}
                                       className="w-6 h-6 rounded object-cover shrink-0"
                                     />
                                     <span className="max-w-[140px] truncate">{imgPath}</span>
@@ -1266,10 +1271,11 @@ export default function AdminDashboardClient({ user, initialData }) {
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="w-11 h-11 rounded-lg bg-gray-100 overflow-hidden shrink-0">
                           {p.images?.[0] && (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
+                            <Image
                               src={p.images[0]}
                               alt={p.name}
+                              width={44}
+                              height={44}
                               className="w-full h-full object-cover"
                             />
                           )}

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { FiCamera, FiCheckCircle, FiLoader, FiStar, FiX } from 'react-icons/fi';
 import { submitReviewAction } from '@/actions/server/review';
 
@@ -214,10 +215,11 @@ export default function ReviewForm({
         <div className="flex flex-wrap items-center gap-3">
           {userImage && (
             <div className="relative">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={userImage}
                 alt="User preview"
+                width={48}
+                height={48}
                 className="w-12 h-12 rounded-full object-cover border border-gray-200"
               />
               <button

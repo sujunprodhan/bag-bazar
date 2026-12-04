@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   FiAward,
   FiUsers,
@@ -40,12 +41,13 @@ const About = () => {
   return (
     <div className="bg-gray-50 min-h-screen">
       <section className="relative overflow-hidden bg-primary text-white py-20 sm:py-28 min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] flex items-center">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src="/bagbarzerhero3.webp"
           alt=""
+          fill
+          sizes="100vw"
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-50 pointer-events-none"
+          className="object-cover object-center opacity-50 pointer-events-none"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B2135]/80 via-[#0F2A43]/55 to-[#0F2A43]/30 pointer-events-none" />
         <div className="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-accent/20 blur-3xl pointer-events-none" />

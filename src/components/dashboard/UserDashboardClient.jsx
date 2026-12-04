@@ -1,6 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { signOut } from 'next-auth/react';
 import {
   FiUser,
@@ -100,10 +101,11 @@ export default function UserDashboardClient({ user, initialData }) {
             <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-xs space-y-4">
               <div className="flex items-center gap-3 pb-4 border-b border-gray-100">
                 {user?.image && !imgError ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
+                  <Image
                     src={user.image}
                     alt={user.name || 'User'}
+                    width={48}
+                    height={48}
                     referrerPolicy="no-referrer"
                     onError={() => setImgError(true)}
                     className="w-12 h-12 rounded-full object-cover border border-gray-200"
@@ -315,9 +317,11 @@ export default function UserDashboardClient({ user, initialData }) {
                         >
                           <div className="flex items-center gap-3">
                             {order.items?.[0]?.image || order.items?.[0]?.images?.[0] ? (
-                              <img
+                              <Image
                                 src={order.items[0].image || order.items[0].images[0]}
                                 alt={order.items[0].name || 'Order item'}
+                                width={44}
+                                height={44}
                                 referrerPolicy="no-referrer"
                                 className="w-11 h-11 rounded-lg object-cover border border-gray-200 bg-white shrink-0"
                               />
@@ -395,9 +399,11 @@ export default function UserDashboardClient({ user, initialData }) {
                                 <div className="flex items-center justify-between gap-3">
                                   <div className="flex items-center gap-2.5 min-w-0">
                                     {imgSrc ? (
-                                      <img
+                                      <Image
                                         src={imgSrc}
                                         alt={item.name}
+                                        width={40}
+                                        height={40}
                                         referrerPolicy="no-referrer"
                                         className="w-10 h-10 rounded-lg object-cover border border-gray-200 bg-white shrink-0"
                                       />

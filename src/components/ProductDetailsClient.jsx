@@ -1,6 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { FiShoppingCart, FiArrowLeft, FiCheck, FiCheckCircle, FiHeart, FiMinus, FiPlus, FiLoader, FiStar, FiMapPin } from 'react-icons/fi';
 import ProductCard from './ProductCard';
@@ -71,12 +72,13 @@ export default function ProductDetailsClient({ product, relatedProducts = [], in
           <div className="flex flex-col gap-3">
             <div className="relative w-full h-96 md:h-[480px] rounded-2xl overflow-hidden bg-gray-50 border border-gray-100">
               {images.length > 0 ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
+                <Image
                   src={images[activeImg]}
                   alt={product.name}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   referrerPolicy="no-referrer"
-                  className="absolute inset-0 w-full h-full object-contain p-3"
+                  className="object-contain p-3"
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-gray-300 flex-col gap-2">
@@ -109,9 +111,11 @@ export default function ProductDetailsClient({ product, relatedProducts = [], in
                       activeImg === i ? 'border-orange-500 shadow' : 'border-gray-200 hover:border-orange-300'
                     }`}
                   >
-                    <img
+                    <Image
                       src={img}
                       alt={`view ${i + 1}`}
+                      width={80}
+                      height={80}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-contain p-1"
                     />
@@ -466,10 +470,11 @@ export default function ProductDetailsClient({ product, relatedProducts = [], in
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       {rev.userImage ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
+                        <Image
                           src={rev.userImage}
                           alt={rev.userName}
+                          width={44}
+                          height={44}
                           referrerPolicy="no-referrer"
                           className="w-11 h-11 rounded-full object-cover border border-gray-200 shrink-0"
                         />

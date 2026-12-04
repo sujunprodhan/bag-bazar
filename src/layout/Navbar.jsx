@@ -1,6 +1,7 @@
 'use client';
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useSession, signOut } from 'next-auth/react';
 import {
@@ -80,7 +81,7 @@ const Navbar = () => {
   return (
     <nav className="bg-white border-b border-light-section sticky top-0 z-50">
       <Container>
-        <div className="flex items-center justify-between h-20 gap-2">
+        <div className="flex items-center justify-between h-20 gap-1.5 xl:gap-3">
           <Link href="/" className="flex items-center gap-2 group shrink-0">
             <div className="w-9 h-9 xl:w-10 xl:h-10 rounded-xl bg-primary flex items-center justify-center text-accent shadow-sm group-hover:scale-105 transition-transform duration-200">
               <FiShoppingBag className="text-lg xl:text-xl" />
@@ -91,7 +92,7 @@ const Navbar = () => {
             </span>
           </Link>
 
-          <div className="hidden lg:flex flex-1 items-center justify-center gap-0.5 whitespace-nowrap">
+          <div className="hidden lg:flex flex-1 min-w-0 items-center justify-center gap-0.5 whitespace-nowrap">
             {navLinks.map((link) =>
               link.name === 'Product' ? (
                 <div
@@ -147,7 +148,7 @@ const Navbar = () => {
                 placeholder="Search bags..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-8 pr-2.5 py-1.5 text-xs xl:text-sm bg-light-section text-body-text placeholder-muted rounded-full border border-transparent focus:border-accent focus:bg-white focus:outline-none transition-all w-28 lg:w-32 xl:w-44 focus:w-48"
+                className="pl-8 pr-2.5 py-1.5 text-xs xl:text-sm bg-light-section text-body-text placeholder-muted rounded-full border border-transparent focus:border-accent focus:bg-white focus:outline-none transition-all w-24 lg:w-28 xl:w-44 focus:w-36 xl:focus:w-48"
               />
             </form>
 
@@ -182,23 +183,24 @@ const Navbar = () => {
                 <button
                   type="button"
                   onClick={() => setUserMenuOpen((prev) => !prev)}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-section border border-primary/10 hover:border-accent transition cursor-pointer"
+                  className="flex items-center gap-1.5 xl:gap-2 px-2 xl:px-3 py-1.5 rounded-full bg-light-section border border-primary/10 hover:border-accent transition cursor-pointer"
                 >
                   {session.user.image && !imgError ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <Image
                       src={session.user.image}
                       alt={session.user.name || 'User'}
+                      width={28}
+                      height={28}
                       referrerPolicy="no-referrer"
                       onError={() => setImgError(true)}
-                      className="w-7 h-7 rounded-full object-cover"
+                      className="w-7 h-7 rounded-full object-cover shrink-0"
                     />
                   ) : (
-                    <div className="w-7 h-7 rounded-full bg-primary text-accent flex items-center justify-center text-xs font-bold">
+                    <div className="w-7 h-7 rounded-full bg-primary text-accent flex items-center justify-center text-xs font-bold shrink-0">
                       {(session.user.name || session.user.email || 'U').charAt(0).toUpperCase()}
                     </div>
                   )}
-                  <span className="text-xs font-bold text-primary max-w-28 truncate">
+                  <span className="text-xs font-bold text-primary max-w-[72px] xl:max-w-28 truncate">
                     {session.user.name || session.user.email}
                   </span>
                   <FiChevronDown
