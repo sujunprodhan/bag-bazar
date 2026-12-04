@@ -66,17 +66,17 @@ const Footer = () => {
                 </div>
                 <div className="flex items-center gap-3">
                   <FiPhone className="text-accent text-base shrink-0" />
-                  <span>+880 1700-000000</span>
+                  <span>+880 1608-054610</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <FiMail className="text-accent text-base shrink-0" />
-                  <span>support@bagbazar.com</span>
+                  <span>bagbazar2021@gmail.com</span>
                 </div>
               </div>
 
               <div className="flex items-center gap-3 pt-3">
                 <a
-                  href="https://facebook.com"
+                  href="https://www.facebook.com/share/1FAYXnC7QX/"
                   target="_blank"
                   rel="noreferrer"
                   className="w-9 h-9 rounded-lg bg-white/10 hover:bg-accent text-white flex items-center justify-center transition-all"

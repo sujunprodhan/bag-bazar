@@ -81,11 +81,11 @@ const Navbar = () => {
     <nav className="bg-white border-b border-light-section sticky top-0 z-50">
       <Container>
         <div className="flex items-center justify-between h-20 gap-2">
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-            <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-accent shadow-sm group-hover:scale-105 transition-transform duration-200">
-              <FiShoppingBag className="text-xl" />
+          <Link href="/" className="flex items-center gap-2 group shrink-0">
+            <div className="w-9 h-9 xl:w-10 xl:h-10 rounded-xl bg-primary flex items-center justify-center text-accent shadow-sm group-hover:scale-105 transition-transform duration-200">
+              <FiShoppingBag className="text-lg xl:text-xl" />
             </div>
-            <span className="font-heading font-extrabold text-2xl tracking-tight">
+            <span className="font-heading font-extrabold text-xl xl:text-2xl tracking-tight">
               <span className="text-primary">Bag</span>
               <span className="text-accent">Bazar</span>
             </span>
@@ -139,7 +139,7 @@ const Navbar = () => {
             )}
           </div>
 
-          <div className="hidden md:flex items-center gap-1.5 shrink-0">
+          <div className="hidden md:flex items-center gap-1 xl:gap-1.5 shrink-0">
             <form onSubmit={handleSearchSubmit} className="relative">
               <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-muted text-sm pointer-events-none" />
               <input
@@ -147,7 +147,7 @@ const Navbar = () => {
                 placeholder="Search bags..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-8 pr-3 py-1.5 text-xs sm:text-sm bg-light-section text-body-text placeholder-muted rounded-full border border-transparent focus:border-accent focus:bg-white focus:outline-none transition-all w-32 xl:w-44 focus:w-52"
+                className="pl-8 pr-2.5 py-1.5 text-xs xl:text-sm bg-light-section text-body-text placeholder-muted rounded-full border border-transparent focus:border-accent focus:bg-white focus:outline-none transition-all w-28 lg:w-32 xl:w-44 focus:w-48"
               />
             </form>
 
@@ -271,14 +271,14 @@ const Navbar = () => {
               <>
                 <Link
                   href="/login"
-                  className="text-primary hover:text-accent hover:bg-light-section px-2.5 py-1.5 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap"
+                  className="text-primary hover:text-accent hover:bg-light-section px-2 xl:px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-semibold transition-colors whitespace-nowrap"
                 >
                   Log in
                 </Link>
 
                 <Link
                   href="/register"
-                  className="bg-accent hover:opacity-90 text-white px-3 py-1.5 rounded-lg text-sm font-semibold shadow-xs hover:shadow transition-all whitespace-nowrap"
+                  className="bg-accent hover:opacity-90 text-white px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-sm font-semibold shadow-xs hover:shadow transition-all whitespace-nowrap"
                 >
                   Register
                 </Link>

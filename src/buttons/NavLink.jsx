@@ -10,7 +10,7 @@ const NavLinks = ({ children, href, className = '' }) => {
   return (
     <Link
       href={href || '/'}
-      className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+      className={`px-2 xl:px-3 py-1.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap transition-all duration-200 ${
         isActive
           ? 'text-accent font-semibold bg-light-section'
           : 'text-body-text hover:text-accent hover:bg-light-section'

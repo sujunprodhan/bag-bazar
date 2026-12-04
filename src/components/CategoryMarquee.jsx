@@ -9,18 +9,18 @@ import {
 } from 'react-icons/fi';
 
 const categoryMeta = {
-  'new-arrival':     { label: 'New Arrival',     icon: FiStar,        linear: 'from-amber-400 via-orange-500 to-rose-500' },
-  'handbag':         { label: 'Handbag',         icon: FiShoppingBag, linear: 'from-rose-400 via-pink-500 to-purple-600' },
-  'ladies-bag':      { label: 'Ladies Bag',      icon: FiStar,        linear: 'from-purple-400 via-violet-500 to-indigo-600' },
-  'tote-bag':        { label: 'Tote Bag',        icon: FiPackage,     linear: 'from-blue-400 via-cyan-500 to-teal-600' },
-  'backpack':        { label: 'Backpack',        icon: FiGrid,        linear: 'from-emerald-400 via-green-500 to-lime-600' },
-  'travel-bag':      { label: 'Travel Bag',      icon: FiBriefcase,   linear: 'from-orange-400 via-amber-500 to-yellow-500' },
-  'trolley-luggage': { label: 'Trolley Luggage', icon: FiAnchor,      linear: 'from-cyan-400 via-sky-500 to-blue-600' },
-  'school-bag':      { label: 'School Bag',      icon: FiBook,        linear: 'from-yellow-400 via-orange-400 to-red-500' },
-  'gym-duffel-bag':  { label: 'Gym Duffel',      icon: FiDroplet,     linear: 'from-red-400 via-rose-500 to-pink-600' },
-  'baby-bag':        { label: 'Baby Bag',        icon: FiUser,        linear: 'from-lime-400 via-green-400 to-emerald-500' },
-  'umbrella':        { label: 'Umbrella',        icon: FiUmbrella,    linear: 'from-indigo-400 via-purple-400 to-violet-600' },
-  'raincoat':        { label: 'Raincoat',        icon: FiWind,        linear: 'from-teal-400 via-cyan-500 to-sky-600' },
+  'new-arrival':     { label: 'New Arrival',linear: 'from-amber-400 via-orange-500 to-rose-500' },
+  'handbag':         { label: 'Handbag',linear: 'from-rose-400 via-pink-500 to-purple-600' },
+  'ladies-bag':      { label: 'Ladies Bag',linear: 'from-purple-400 via-violet-500 to-indigo-600' },
+  'tote-bag':        { label: 'Tote Bag',linear: 'from-blue-400 via-cyan-500 to-teal-600' },
+  'backpack':        { label: 'Backpack',linear: 'from-emerald-400 via-green-500 to-lime-600' },
+  'travel-bag':      { label: 'Travel Bag',linear: 'from-orange-400 via-amber-500 to-yellow-500' },
+  'trolley-luggage': { label: 'Trolley Luggage',linear: 'from-cyan-400 via-sky-500 to-blue-600' },
+  'school-bag':      { label: 'School Bag',linear: 'from-yellow-400 via-orange-400 to-red-500' },
+  'gym-duffel-bag':  { label: 'Gym Duffel',linear: 'from-red-400 via-rose-500 to-pink-600' },
+  'baby-bag':        { label: 'Baby Bag',linear: 'from-lime-400 via-green-400 to-emerald-500' },
+  'umbrella':        { label: 'Umbrella',linear: 'from-indigo-400 via-purple-400 to-violet-600' },
+  'raincoat':        { label: 'Raincoat',linear: 'from-teal-400 via-cyan-500 to-sky-600' },
 };
 
 const formatLabel = (slug) =>
