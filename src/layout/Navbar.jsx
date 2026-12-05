@@ -83,10 +83,10 @@ const Navbar = () => {
       <Container>
         <div className="flex items-center justify-between h-20 gap-1.5 xl:gap-3">
           <Link href="/" className="flex items-center gap-2 group shrink-0">
-            <div className="w-9 h-9 xl:w-10 xl:h-10 rounded-xl bg-primary flex items-center justify-center text-accent shadow-sm group-hover:scale-105 transition-transform duration-200">
-              <FiShoppingBag className="text-lg xl:text-xl" />
+            <div className="w-8 h-8 xl:w-9 xl:h-9 rounded-xl bg-primary flex items-center justify-center text-accent shadow-sm group-hover:scale-105 transition-transform duration-200">
+              <FiShoppingBag className="text-base xl:text-lg" />
             </div>
-            <span className="font-heading font-extrabold text-xl xl:text-2xl tracking-tight">
+            <span className="font-heading font-extrabold text-base sm:text-lg xl:text-xl tracking-tight">
               <span className="text-primary">Bag</span>
               <span className="text-accent">Bazar</span>
             </span>
@@ -148,7 +148,7 @@ const Navbar = () => {
                 placeholder="Search bags..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-8 pr-2.5 py-1.5 text-xs xl:text-sm bg-light-section text-body-text placeholder-muted rounded-full border border-transparent focus:border-accent focus:bg-white focus:outline-none transition-all w-24 lg:w-28 xl:w-44 focus:w-36 xl:focus:w-48"
+                className="pl-8 pr-2.5 py-1.5 text-xs xl:text-sm bg-light-section text-body-text placeholder-muted rounded-full border border-transparent focus:border-accent focus:bg-white focus:outline-none transition-all w-24 lg:w-28 xl:w-40 focus:w-32 xl:focus:w-44"
               />
             </form>
 
@@ -183,7 +183,8 @@ const Navbar = () => {
                 <button
                   type="button"
                   onClick={() => setUserMenuOpen((prev) => !prev)}
-                  className="flex items-center gap-1.5 xl:gap-2 px-2 xl:px-3 py-1.5 rounded-full bg-light-section border border-primary/10 hover:border-accent transition cursor-pointer"
+                  aria-label={session.user.name || session.user.email || 'Account menu'}
+                  className="flex items-center gap-1.5 px-1.5 py-1 rounded-full bg-light-section border border-primary/10 hover:border-accent transition cursor-pointer"
                 >
                   {session.user.image && !imgError ? (
                     <Image
@@ -200,9 +201,6 @@ const Navbar = () => {
                       {(session.user.name || session.user.email || 'U').charAt(0).toUpperCase()}
                     </div>
                   )}
-                  <span className="text-xs font-bold text-primary max-w-[72px] xl:max-w-28 truncate">
-                    {session.user.name || session.user.email}
-                  </span>
                   <FiChevronDown
                     className={`text-xs text-muted transition-transform ${
                       userMenuOpen ? 'rotate-180' : ''
