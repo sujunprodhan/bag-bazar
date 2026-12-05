@@ -133,7 +133,7 @@ const ProductCard = ({ product, index = 0 }) => {
 
         <Link
           href={`/product/${product._id}`}
-          className="font-bold text-base sm:text-lg text-gray-900 hover:text-orange-500 transition-colors line-clamp-2 leading-snug"
+          className="font-bold text-sm sm:text-[15px] xl:text-base text-gray-900 hover:text-orange-500 transition-colors line-clamp-2 leading-snug"
           title={product.name}
         >
           {product.name}
@@ -181,10 +181,10 @@ const ProductCard = ({ product, index = 0 }) => {
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-1.5">
+        <div className="flex items-center gap-1.5">
           <Link
             href={`/product/${product._id}`}
-            className="flex items-center justify-center gap-1 py-2 px-1.5 xl:px-2 rounded-xl border border-gray-200 text-gray-700 hover:border-orange-400 hover:text-orange-500 text-[11px] xl:text-xs font-semibold transition-all whitespace-nowrap min-w-0"
+            className="shrink-0 flex items-center justify-center gap-1 py-2 px-2.5 xl:px-3 rounded-xl border border-gray-200 text-gray-700 hover:border-orange-400 hover:text-orange-500 text-[11px] xl:text-xs font-semibold transition-all whitespace-nowrap"
           >
             <FiEye className="text-xs xl:text-sm shrink-0" />
             <span>Details</span>
@@ -193,7 +193,7 @@ const ProductCard = ({ product, index = 0 }) => {
             type="button"
             onClick={handleAddToCart}
             disabled={!product.inStock || adding}
-            className="flex items-center justify-center gap-1 py-2 px-1.5 xl:px-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-[11px] xl:text-xs font-semibold shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap min-w-0"
+            className="flex-1 min-w-0 flex items-center justify-center gap-1 py-2 px-2 xl:px-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-[11px] xl:text-xs font-semibold shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
           >
             {adding ? (
               <>

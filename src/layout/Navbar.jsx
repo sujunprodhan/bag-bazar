@@ -92,7 +92,7 @@ const Navbar = () => {
             </span>
           </Link>
 
-          <div className="hidden lg:flex flex-1 min-w-0 items-center justify-center gap-0.5 whitespace-nowrap">
+          <div className="hidden lg:flex items-center justify-center gap-0.5 xl:gap-1 shrink-0 whitespace-nowrap">
             {navLinks.map((link) =>
               link.name === 'Product' ? (
                 <div
