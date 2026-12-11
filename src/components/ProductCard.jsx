@@ -72,16 +72,17 @@ const ProductCard = ({ product, index = 0 }) => {
       style={{ animationDelay: `${(index % 9) * 55}ms` }}
       className="animate-card-in  rounded-2xl border border-gray-100 overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col group"
     >
-      <div className="relative w-full aspect-4/3 lg:aspect-square bg-gray-100 overflow-hidden">
+      <div className="relative w-full aspect-square bg-gray-50 overflow-hidden">
         {mainImage && !imgError ? (
           <Image
             src={mainImage}
             alt={product.name || 'Product'}
             fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             loading="lazy"
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
-            className="absolute inset-0 w-full h-full object-cover brightness-[1.03] group-hover:scale-105 transition-transform duration-500"
+            className="object-contain p-2 brightness-[1.03] group-hover:scale-105 transition-transform duration-500"
           />
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center w-full h-full text-gray-300 bg-gray-50">
